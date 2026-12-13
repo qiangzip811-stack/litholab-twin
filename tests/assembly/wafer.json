@@ -1,0 +1,631 @@
+{
+  "protocol": "litholab-wafer-check/1",
+  "machineUnitsPerMm": 0.0026296772075227685,
+  "tolerance_mm": 0.0007605496196561925,
+  "limits": "Static triangle geometry, ideal circular footprints and sampled assembly positions. No swept mechanism, process tolerance or equipment certification.",
+  "discs": [
+    {
+      "id": "exposure-wafer",
+      "originMachine": [
+        0.58,
+        1.3,
+        0
+      ],
+      "normalMachine": [
+        0,
+        1,
+        0
+      ],
+      "g3Center_mm": [
+        0,
+        0,
+        0
+      ],
+      "diameter_mm": 300,
+      "thickness_mm": 0.775,
+      "seatSamples": 49,
+      "maxAbsSeatGap_mm": 0,
+      "edge": {
+        "samplesPerRadius": 12,
+        "innerRadius_mm": 148.5,
+        "outerRadius_mm": 149.4,
+        "maxInnerGap_mm": 0,
+        "outerGapRange_mm": [
+          1.550021,
+          1.550021
+        ]
+      },
+      "candidateTriangles": 56881,
+      "overlappingFootprint": 47742,
+      "seatContactTriangles": 288,
+      "interferingTriangles": 0,
+      "nearestOverhead": "M5:stem-2",
+      "overheadGap_mm": 8.040733
+    },
+    {
+      "id": "metrology-wafer",
+      "originMachine": [
+        -1.115,
+        1.3,
+        0.89
+      ],
+      "normalMachine": [
+        0,
+        1,
+        0
+      ],
+      "g3Center_mm": [
+        -338.444581,
+        644.565803,
+        0
+      ],
+      "diameter_mm": 300,
+      "thickness_mm": 0.775,
+      "seatSamples": 49,
+      "maxAbsSeatGap_mm": 0,
+      "edge": {
+        "samplesPerRadius": 12,
+        "innerRadius_mm": 148.5,
+        "outerRadius_mm": 149.4,
+        "maxInnerGap_mm": 0,
+        "outerGapRange_mm": [
+          1.550021,
+          1.550021
+        ]
+      },
+      "candidateTriangles": 6838,
+      "overlappingFootprint": 6758,
+      "seatContactTriangles": 288,
+      "interferingTriangles": 0,
+      "nearestOverhead": "metrology-head",
+      "overheadGap_mm": 36.506392
+    },
+    {
+      "id": "transfer-wafer",
+      "originMachine": [
+        2.34,
+        2.82,
+        0.3
+      ],
+      "normalMachine": [
+        0,
+        1,
+        0
+      ],
+      "g3Center_mm": [
+        -114.082443,
+        -669.283665,
+        578.017711
+      ],
+      "diameter_mm": 300,
+      "thickness_mm": 0.775,
+      "seatSamples": 4,
+      "maxAbsSeatGap_mm": 0.000026,
+      "edge": null,
+      "candidateTriangles": 708,
+      "overlappingFootprint": 603,
+      "seatContactTriangles": 288,
+      "interferingTriangles": 0,
+      "nearestOverhead": "shell",
+      "overheadGap_mm": 1327.159065
+    }
+  ],
+  "metrology": [
+    {
+      "centreMachine": [
+        -1.345,
+        1.396,
+        0.765
+      ],
+      "diameter_mm": 47.154059,
+      "axisOffset_mm": 99.545589,
+      "fullWindowEdgeMargin_mm": 26.877381,
+      "heightOverWafer_mm": 36.506392
+    },
+    {
+      "centreMachine": [
+        -1.115,
+        1.396,
+        0.823
+      ],
+      "diameter_mm": 47.154104,
+      "axisOffset_mm": 25.478418,
+      "fullWindowEdgeMargin_mm": 100.94453,
+      "heightOverWafer_mm": 36.506392
+    },
+    {
+      "centreMachine": [
+        -0.885,
+        1.396,
+        0.765
+      ],
+      "diameter_mm": 47.154081,
+      "axisOffset_mm": 99.545593,
+      "fullWindowEdgeMargin_mm": 26.877366,
+      "heightOverWafer_mm": 36.506392
+    }
+  ],
+  "pods": [
+    {
+      "id": "load-port-1",
+      "storedDiscs": 25,
+      "diameter_mm": 300.000028,
+      "nominalThickness_mm": 0.775,
+      "nominalPitch_mm": 10,
+      "maxThicknessError_mm": 0.000001,
+      "maxPitchError_mm": 0.00006,
+      "fourSupportQuadrants": 25,
+      "interferingTriangles": 0
+    },
+    {
+      "id": "load-port-2",
+      "storedDiscs": 25,
+      "diameter_mm": 300.000028,
+      "nominalThickness_mm": 0.775,
+      "nominalPitch_mm": 10,
+      "maxThicknessError_mm": 0.000001,
+      "maxPitchError_mm": 0.00006,
+      "fourSupportQuadrants": 25,
+      "interferingTriangles": 0
+    }
+  ],
+  "carriers": [
+    {
+      "id": "M1",
+      "batches": 8,
+      "triangles": 17668,
+      "minTriangleArea_mm2": 0.026092,
+      "lowestZ_mm": 508.620717,
+      "anchors": [
+        {
+          "local_mm": [
+            -72.070561,
+            -55.360001,
+            67.975855
+          ],
+          "axialGap_mm": 0.000002
+        },
+        {
+          "local_mm": [
+            72.070561,
+            -55.360001,
+            67.975855
+          ],
+          "axialGap_mm": 0.000002
+        },
+        {
+          "local_mm": [
+            0,
+            54.68184,
+            68.729998
+          ],
+          "axialGap_mm": 0.000002
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "batches": 8,
+      "triangles": 19852,
+      "minTriangleArea_mm2": 0.022881,
+      "lowestZ_mm": 1363.707229,
+      "anchors": [
+        {
+          "local_mm": [
+            -94.456606,
+            -40.974526,
+            81.660501
+          ],
+          "axialGap_mm": 0.000001
+        },
+        {
+          "local_mm": [
+            94.456606,
+            -40.974526,
+            81.660501
+          ],
+          "axialGap_mm": 0.000001
+        },
+        {
+          "local_mm": [
+            0,
+            123.697064,
+            77.198836
+          ],
+          "axialGap_mm": 0.000001
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "batches": 8,
+      "triangles": 20128,
+      "minTriangleArea_mm2": 0.022881,
+      "lowestZ_mm": 653.977438,
+      "anchors": [
+        {
+          "local_mm": [
+            -37.455639,
+            -244.397119,
+            78.011765
+          ],
+          "axialGap_mm": 0
+        },
+        {
+          "local_mm": [
+            37.455639,
+            -244.397119,
+            78.011765
+          ],
+          "axialGap_mm": 0
+        },
+        {
+          "local_mm": [
+            0,
+            -0.355271,
+            78
+          ],
+          "axialGap_mm": 0
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "batches": 8,
+      "triangles": 19002,
+      "minTriangleArea_mm2": 0.022881,
+      "lowestZ_mm": 225.249374,
+      "anchors": [
+        {
+          "local_mm": [
+            -44.276803,
+            -194.200805,
+            70.364329
+          ],
+          "axialGap_mm": 0.000003
+        },
+        {
+          "local_mm": [
+            44.276803,
+            -194.200805,
+            70.364329
+          ],
+          "axialGap_mm": 0.000003
+        },
+        {
+          "local_mm": [
+            0,
+            17.522613,
+            71.980291
+          ],
+          "axialGap_mm": 0.000003
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "batches": 8,
+      "triangles": 17902,
+      "minTriangleArea_mm2": 0.02176,
+      "lowestZ_mm": 13.844235,
+      "anchors": [
+        {
+          "local_mm": [
+            -83.289973,
+            -64.211696,
+            58.434962
+          ],
+          "axialGap_mm": 0.000001
+        },
+        {
+          "local_mm": [
+            83.289973,
+            -64.211696,
+            58.434962
+          ],
+          "axialGap_mm": 0.000001
+        },
+        {
+          "local_mm": [
+            0,
+            61.860055,
+            75.717846
+          ],
+          "axialGap_mm": 0.000003
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "batches": 8,
+      "triangles": 20432,
+      "minTriangleArea_mm2": 0.041974,
+      "lowestZ_mm": 544.547141,
+      "anchors": [
+        {
+          "local_mm": [
+            -99.027001,
+            -107.565882,
+            76.609072
+          ],
+          "axialGap_mm": 0.000002
+        },
+        {
+          "local_mm": [
+            99.027001,
+            -107.565882,
+            76.609072
+          ],
+          "axialGap_mm": 0.000002
+        },
+        {
+          "local_mm": [
+            0,
+            116.118266,
+            80.017881
+          ],
+          "axialGap_mm": 0.000002
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "transfer-arm",
+      "b": "load-port-1",
+      "aabbLowerBound_mm": 130.892545,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "load-port-2",
+      "aabbLowerBound_mm": 279.360468,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "handling-cabinet",
+      "aabbLowerBound_mm": 28.520629,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "rear-cooling",
+      "aabbLowerBound_mm": 4.753453,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "frame",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "projection",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "stage",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "transfer-arm",
+      "b": "shell",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "projection",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "frame",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "laser",
+      "aabbLowerBound_mm": 88.413839,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "source",
+      "aabbLowerBound_mm": 104.955863,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "source-services",
+      "aabbLowerBound_mm": 158.954871,
+      "crossing": false
+    },
+    {
+      "a": "stage",
+      "b": "shell",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "metrology-head",
+      "b": "metrology-chuck",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "metrology-head",
+      "b": "exposure-chuck",
+      "aabbLowerBound_mm": 164.84911,
+      "crossing": false
+    },
+    {
+      "a": "stage-base",
+      "b": "exposure-chuck",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "stage-base",
+      "b": "metrology-chuck",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "stage-base",
+      "b": "metrology-head",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "exposure-chuck",
+      "b": "metrology-chuck",
+      "aabbLowerBound_mm": 42.97105,
+      "crossing": false
+    },
+    {
+      "a": "load-port-1",
+      "b": "load-port-2",
+      "aabbLowerBound_mm": 23.196714,
+      "crossing": false
+    },
+    {
+      "a": "load-port-1",
+      "b": "handling-cabinet",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "load-port-1",
+      "b": "shell",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "load-port-2",
+      "b": "handling-cabinet",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    },
+    {
+      "a": "load-port-2",
+      "b": "shell",
+      "aabbLowerBound_mm": 0,
+      "crossing": false
+    }
+  ],
+  "exploded": [
+    {
+      "percent": 0,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 5,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 10,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 15,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 20,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 25,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 30,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 35,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 40,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 45,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 50,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 55,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 60,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 65,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 70,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 75,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 80,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 85,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 90,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 95,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    },
+    {
+      "percent": 100,
+      "interferingTriangles": 0,
+      "maxAbsSeatGap_mm": 0.000026
+    }
+  ]
+}

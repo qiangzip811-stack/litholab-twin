@@ -1,0 +1,282 @@
+@media(min-width:961px){
+ #left .mirrors{min-height:232px}
+ body[data-page="inspect"] #left,body[data-page="control"] #left,body[data-page="inspect"] #right,body[data-page="control"] #right{scrollbar-width:thin}
+}
+@media(min-width:961px) and (max-height:800px){
+ #left .mirrors{min-height:209px}
+ .adj{margin-top:7px}.adj input[type=number]{height:27px;min-height:27px}
+ .adj input[type=range]{height:16px}
+ .irgrid input{min-height:23px}.irgrid label{padding:3px}
+ .irhead{margin-top:9px}.irgrid{gap:4px}
+ .adjustments .sep{margin:7px 0}.adjustments .subtle{margin-top:6px}
+ .m-choice{min-height:33px}.mirror-picker{gap:2px}
+ .info-controls .sep{margin:9px 0}.info-controls .subtle{line-height:1.46}
+ .probe .sep{margin:9px 0}.point-value{margin:2px 0}
+ .kv{min-height:27px}
+}
+@media(min-width:961px) and (max-height:715px){
+ #left .mirrors{min-height:195px}
+ .quality .row-title{margin-bottom:5px}
+}
+@media(min-width:961px) and (max-width:1250px){
+ .m-choice{grid-template-columns:30px auto;padding:5px}.m-choice .icon{display:none}
+ .m-choice>b{width:29px}.m-choice small{font-size:11px}
+ .channels button{font-size:12px;padding:7px 6px}
+ .kv strong,.kv{font-size:12px}
+ .probeBtns button{padding:8px 5px}
+ .field-bar button{padding:4px 5px}
+}
+@media(max-width:960px){
+ #guideCue{bottom:15px;width:min(92%,600px)}.adjustments{position:static}
+ #stage .mobileLayer{display:inline-flex}
+ .m-choice{padding-inline:8px}
+ #legend{bottom:69px}
+ #scienceView{padding:60px 12px 100px}
+ #legend .colorbar{font-size:11px}
+}
+@media(max-width:735px){
+ #guideCue{bottom:12px;padding:11px 35px 13px 15px;font-size:13px}#guideCue span{font-size:12.5px}
+ #dialogBody{padding:15px}.modal-head{padding:11px 14px}.modal-head h2{font-size:17px}
+ .modal-hero h3{font-size:17px}
+ .bigline strong{font-size:18px}
+ .callout{padding:11px 13px}
+ #legend{bottom:58px;font-size:10.5px;padding:3px 8px}
+ .colorbar i{height:7px;width:115px}
+ #scienceView{padding:53px 8px 85px}
+ #sampleInfo{font-size:11px;min-height:15px}
+ .plot-wrap{min-height:0;max-height:100%}
+ .metric-pills button{font-size:12px}
+ #dialogBody .kv{flex-wrap:wrap}.adj input[type=number],.irgrid input[type=number]{font-size:16px}
+ #liteScene>img{height:calc(100% - 127px)}
+ .litePins{top:52px}.switchGL{font-size:11px;top:13px}
+ .stage #toolbar button{min-height:34px}
+ .stage #toolbar .mobileLayer .icon:first-child{display:none}
+ .numbers th,.numbers td{font-size:12px;padding:7px 8px}
+}
+@media(max-width:560px){
+ body[data-page=inspect] #right .card:first-child{grid-row:3}
+ body[data-page=inspect] #left .listcard{grid-row:4;min-height:270px}
+ body[data-page=inspect] #left .info-controls{grid-row:5}
+ body[data-page=control] #left .adjustments{grid-row:3}
+ .adj{display:grid;grid-template-columns:minmax(132px,1fr) minmax(60px,.7fr);align-items:center;gap:10px}
+ .adj input[type=number]{min-height:36px}
+ .adj label small{display:block;margin:0;font-size:11px}
+ .irgrid{grid-template-columns:repeat(2,1fr)}
+ .irhead{margin-top:15px}
+ #stage[data-type=surface] #toolbar button{font-size:11px;padding:5px 7px}
+ #stage[data-type=surface] #toolbar .icon:not(:last-child){display:none}
+ #stage[data-type=surface] #markers button{font-size:10.5px;padding:4px 7px;min-height:22px}
+ .seg button{min-height:33px}
+ .data-mast{padding:9px 7px 12px}.data-mast h1{font-size:22px}
+ .data-mast p{font-size:12px}
+ .listcard .mirror-picker{gap:4px}
+ .stack .outline,.stack .softbtn{min-height:40px}
+ .m-choice div span,.m-choice div small{font-size:14px}
+ .stage #toolbar button{padding:5px 8px}
+}
+@media(max-width:380px){
+ .stage #toolbar button{padding:5px 6px}
+ #stage[data-type=rays] #toolbar button{font-size:11px;padding:5px}
+}
+@media(max-height:510px) and (min-width:561px){
+ #legend{bottom:48px}
+ #scienceView{padding:30px 6px 67px}
+ #guideCue{bottom:4px}
+}
+
+
+/* Keep stage annotations inside their own band on compact viewports. */
+@media(max-width:560px){
+ #stageTitle{top:9px;left:11px;right:9px;max-width:none;flex-wrap:nowrap;gap:7px}
+ #stageText{min-width:0}
+ #stageText p{position:absolute;left:0;top:22px;line-height:1.45;white-space:nowrap;font-size:10.5px;max-width:calc(100% - 119px);overflow:hidden;text-overflow:ellipsis}
+ body[data-page=home] #stageText p{display:none}
+ #stageText h1{font-size:17.5px;white-space:nowrap}
+ #sourceTag{padding:0}
+ #viewTools{top:7px;right:7px;display:flex;align-items:center;margin:0;padding:1px}
+ #viewTools .tool{width:29px;height:29px}#viewTools hr{width:1px;height:17px;margin:2px}
+ .stage #markers button{min-height:24px;padding:4px 8px}
+ #legend{bottom:58px;max-width:93%}
+ #stage[data-type=flat] #stageText p{max-width:100%}
+ #stage[data-type=rays] #markers button{font-size:11px;min-height:22px;padding:3px 7px}
+ #stage[data-type=surface] #toolbar button{padding:5px 6px}
+ .controlset #toolbar{width:98%}
+}
+@media(max-width:560px) and (min-height:780px){
+ #stageText p{max-width:100%;top:31px} body[data-page=home] #stageText p{display:block}
+}
+@media(max-width:374px){
+ #stageText h1{font-size:16px}
+ #sourceTag .tag{font-size:10px}
+ #stageTitle{gap:5px}
+ #viewTools .tool{width:25px}
+ #stage[data-type=rays] #sourceTag{display:none}
+ .stage #toolbar button{font-size:11.5px}
+}
+@media(max-height:510px) and (min-width:561px){
+ #stageText p{display:none}
+}
+#stage[data-type=flat] #stageText{pointer-events:none}
+#track{pointer-events:none}
+#scrub:focus-visible{outline:none}
+.wrap{flex-wrap:wrap}
+#dataPage .activeRun p,.data-mast p,.dataset p,.dataset>span,.dropzone span{color:var(--muted);line-height:1.65}
+.dataTop{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.activeRun{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px}
+.activeRun p{font-size:13px}.activeRun h3,.partner strong.filename{overflow-wrap:anywhere;max-width:100%}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:165px;border-radius:var(--radius);background:#f8fbff;border:1.5px dashed #a5bfe9;color:var(--blue);font-size:16px}
+.dropzone span{font-size:13px}
+.dropzone:hover{background:#dfeaff}
+.dataHead{margin:24px 0 13px}.dataHead h2{font-size:18px}
+.data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:var(--gap)}
+.dataset{display:flex;flex-direction:column;padding:19px;gap:6px}
+.dataset h3{font-size:16px;margin-top:6px}
+.dataset p{font-size:13px;flex:1;margin-bottom:6px}
+.dataset>span{font-size:12px;color:var(--blue);font-weight:560}
+.dataFoot{padding:22px 0;max-width:860px}
+.data-grid .text-link{font-size:13px}
+.formline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.formline label{font-size:13px;white-space:nowrap}
+.formline input{width:83px}
+.formline select{max-width:min(100%,300px)}
+.partner{margin-top:var(--gap);scroll-margin-top:var(--head)}
+.partner .explain{font-size:13px;margin-block:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:15px;margin:18px 0}
+.kpis>div{background:#f3f7fd;border-radius:10px;padding:13px 16px;min-width:0}
+.kpis span{color:var(--muted);display:block;font-size:13px}
+.kpis strong{display:block;font-size:20px;margin-top:3px;font-family:var(--fig);overflow-wrap:anywhere}
+.kpis small{font-weight:480}
+.partnerPlot{height:194px;background:#f5f9fd;border-radius:10px;position:relative}
+.partnerPlot.particles{height:clamp(285px,43vh,530px)}
+.partnerPlot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
+.play-line{display:flex;align-items:center;gap:16px;margin-block:10px}
+.play-line input{flex:1;margin:0;min-width:50px;height:28px}
+.play-line .round{background:var(--blue);color:white;border-radius:50%}
+.play-line b{white-space:nowrap;font-size:13px}
+.hintKeys{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.reads div{margin-bottom:11px;color:#3d5674;font-size:14px;display:flex;align-items:flex-start;gap:8px}
+.reads .icon{margin-top:2px;color:var(--blue)}
+.scrollTable{max-height:325px;overflow:auto}
+.large{height:280px}
+.scaleLine{display:inline-block;height:9px;border-radius:5px;width:130px;margin:16px 13px 0 0}
+.info-banner{background:#e9f2ff;color:#1b4a86;padding:14px 16px;border-radius:10px;margin-block:12px}
+@media(max-width:735px){
+ .dataTop{grid-template-columns:1fr}
+ .dropzone{min-height:128px}.data-grid{grid-template-columns:1fr 1fr}
+ .data-mast .outline{font-size:12px;padding-inline:10px}
+ .dataset{padding:14px}.dataset p{font-size:12.5px}.data-mast p{max-width:27em}
+ .kpis{gap:8px}.kpis>div{padding:10px 12px}.kpis strong{font-size:17px}
+ .formline input{font-size:16px}
+ .partner .inline{min-width:0}
+ .partner .spread.wrap{gap:9px}
+ #cellRead{font-size:12px;word-break:break-all}.hintKeys{gap:12px}
+ .partner .formline{max-width:100%;flex-wrap:wrap}
+ .data-mast{align-items:flex-start}
+ .partner{scroll-margin-top:8px}
+}
+@media(max-width:520px){
+ .data-grid{grid-template-columns:1fr}.formline input{width:68px}
+ .formline label{font-size:12px}
+ .dataset .spread{margin-top:0}
+ #dataPage .activeRun .formline{gap:6px}
+ #dataPage .activeRun button{padding:6px 9px;font-size:12px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .dataHead h2{font-size:16px}.partner .filename{font-size:12px}
+ .formline select{max-width:100%}
+}
+
+
+#markers .reading{font:590 12px var(--fig);letter-spacing:-.015em;color:#164176;border-color:#bdd2f2}
+#markers .reading[data-signal=bad]{color:#b32221;background:#fff0f0;border-color:#f3acac}
+#markers .reading[data-signal=warn]{color:#8a5003;background:#fff5de;border-color:#edc075}
+#markers .reading[data-signal=ok]{color:#00765b;background:#e9faf5;border-color:#82cfbd}
+.sensors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-block:18px}
+.sensors-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:#f0f5fc;border:1px solid transparent;border-radius:9px;padding:10px 12px}
+.sensors-grid button[aria-pressed=true]{background:#ebf2ff;border-color:#5d97fc;color:var(--blue)}
+.sensors-grid span{font-size:12px;color:var(--muted)}
+.sensors-grid b{font-size:17px}
+.mirror-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:560px){
+ .sensors-grid{grid-template-columns:1fr 1fr}
+ #probeDialog{max-height:175px}
+ #stage[data-type=machine] #toolbar .tool{width:28px;padding:3px}
+ #stage[data-type=machine] #toolbar button{padding-inline:6px}
+ #stage #markers .reading{font-size:11px;letter-spacing:-.015em}
+}
+@media(max-width:355px){
+ #stage[data-type=machine] #toolbar button{font-size:11px;padding-inline:5px;gap:4px}
+ #stage[data-type=machine] #toolbar .tool{width:25px}
+ .sensors-grid button{padding:8px}
+}
+
+
+#guideCue .cueTitle{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+#guideCue .cueTitle b{margin-right:auto;line-height:1.45}
+#guideCue .cueTitle button{position:static;color:#cfe5ff;border-radius:6px;padding:3px 5px;font-size:12px;gap:4px}
+#guideCue .cueTitle button:hover{background:#ffffff24}
+#guideCue .cueTitle span{margin:0}
+@media(max-width:390px){
+ #guideCue{padding-left:12px;}#guideCue .cueTitle{gap:4px;flex-wrap:wrap}
+ #stage[data-type=surface] #toolbar button{padding-inline:4px;font-size:11px;gap:2px}
+ #stage[data-type=surface] #toolbar button:not(.mobileLayer):not(.tool) svg{display:none}
+ #stage[data-type=surface] #toolbar .tool{width:25px}
+}
+
+
+@media(min-width:2400px){
+ #stage #markers .reading{font-size:clamp(18px,.65vw,28px)}
+ #stage #legend{font-size:20px;bottom:calc(var(--pad) + 89px);padding:9px 16px}
+ #sourceTag .tag{font-size:20px}
+ #stage[data-type=surface] #markers button{font-size:20px}
+ #stageText h1{font-size:clamp(36px,1.42vw,58px)}
+ #stage .colorbar i{height:12px}
+ .indicator .indicator-value small{font-size:21px}
+ #stageText p{font-size:21px}
+ #stage #viewTools{padding:7px}
+ #stage #viewTools .tool{width:56px;height:56px}
+ #track{height:calc(100% - 25px)}
+ #stage #corner{font-size:18px}
+ .keyset .indicator .spark{height:63px}
+ #stage #scienceView{padding:144px 45px 196px}
+ #stage #sampleInfo{font-size:19px}
+ #stage #toolbar{padding:9px;gap:5px}
+ #stage #toolbar .tool{width:57px}
+ .m-choice{grid-template-columns:65px 1fr 24px;font-size:24px}.m-choice b{width:60px;min-height:52px}
+ .channels button,.line-item,.adj label,.irhead,.check,.point-name,.probeBtns button,.xyz{font-size:22px}
+ .channels button,.line-item{min-height:58px}
+ .adj,.irhead{margin-top:22px}.adj input[type=number],.irgrid input[type=number]{font-size:22px;min-height:48px}
+ .scorebox strong{font-size:55px}.angleLegend{font-size:19px}
+ .ctrl-preview .kv,.ctrl-preview .kv strong{font-size:20px}
+}
+@media(max-height:510px) and (min-width:561px){
+ #workbench{grid-template-rows:max(182px,calc(100dvh - 128px)) 61px auto}
+ #stage[data-type=machine] #toolbar{left:auto;right:6px;bottom:6px;transform:none;display:grid;grid-template-columns:repeat(2,1fr);padding:3px;gap:0;max-width:131px}
+ #stage[data-type=machine] #toolbar button{font-size:11px;min-height:28px;height:28px;padding:3px 5px;gap:3px}
+ #stage[data-type=machine] #toolbar .tool{width:auto}
+ #stage #viewTools{display:flex;top:5px;right:6px;padding:2px}
+ #stage #viewTools .tool{width:26px;height:25px}
+ #stage #viewTools hr{height:16px;width:1px;margin:5px 2px}
+ #stageText h1{font-size:16px}
+ #rail{padding-block:3px}
+ #player .clock strong{font-size:16px}
+ #railTools #guide{font-size:11px}
+ #stage[data-type=machine] #markers button{font-size:11px;min-height:23px;padding:3px 6px}
+ #railTools{gap:2px}
+}
+
+
+#floating.pose-note{top:auto;bottom:calc(93px + var(--pad));left:var(--pad);transform:none}
+.pose-note button{display:grid;gap:0;background:#ffffffea;border:1px solid var(--line);padding:9px 10px;color:#254869;font-size:12px;box-shadow:0 2px 9px #45618d09;border-radius:9px}
+.pose-note svg{display:block;margin:0 auto;pointer-events:none}
+.pose-note button:hover{background:#f9fbff}
+.delta-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:center;margin-block:16px}
+.delta-grid canvas{display:block;width:100%;height:260px}
+.delta-grid>div{min-width:0}
+.info-banner.over{background:#fff1df;color:#975000}
+@media(max-width:1320px), (max-height:755px){
+ #floating.pose-note{display:none!important}
+}
+@media(max-width:535px){
+ .delta-grid{grid-template-columns:1fr}
+ .delta-grid canvas{height:232px}
+}

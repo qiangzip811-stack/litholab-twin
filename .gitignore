@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+*.log
+*.bak
+.tmp/
+local/
+.cache/
+*.tmp
+archive/
+*.pem

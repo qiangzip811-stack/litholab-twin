@@ -1,0 +1,35 @@
+{
+  "name": "litholab-twin",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "LithoLab Twin · EUV six-mirror thermo-optical research console",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs tests/rays/*.test.mjs tests/solver/*.test.mjs tests/assembly/*.test.mjs",
+    "test:assembly": "node --test tests/assembly/*.test.mjs",
+    "audit:geometry": "node tools/assembly/optical.mjs && node tools/assembly/instrument.mjs && node tools/assembly/wafer.mjs",
+    "serve": "node tools/serve.mjs",
+    "serve:live": "node tools/serve.mjs --live",
+    "build:offline": "node tools/build.mjs --offline"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "lucide": "1.8.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.100",
+    "esbuild": "0.25.10",
+    "three-mesh-bvh": "^0.9.2"
+  },
+  "license": "MIT",
+  "homepage": "https://qiangzip811-stack.github.io/litholab-twin/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qiangzip811-stack/litholab-twin.git"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

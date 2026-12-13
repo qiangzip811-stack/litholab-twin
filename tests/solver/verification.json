@@ -1,0 +1,230 @@
+{
+  "protocol": "litholab-solver-checks/1",
+  "model": "G3-20261126-v1+M1-F01-v1",
+  "precision": {
+    "frontLiftBits": 32,
+    "arithmeticBits": 64
+  },
+  "assets": {
+    "bundleBytes": 7318440,
+    "bundleSHA256": "cdb19c01c3cff58eaa4be9dc7818f606efb00bc7e5b482e995efd2e4f90cb159",
+    "auditSHA256": "723ecb9bf00463a8ce4fff7812c7d39fef8d457f1e09e73805076daa24095e4e",
+    "runSHA256": "a77774e372d70a288fc2d79c67c7aed6a914be4bfff2dc3175907babd284334d",
+    "probesSHA256": "e3a79cdce71e22647f736571715e8d968d8a804b54a791fe660a212cede91737",
+    "nominalHeatSHA256": "8a04b1f69c7f1d90dede6340f22a65d68f4816e3fd7e9a69c1bd57c0345fe43a"
+  },
+  "checkpoints": {
+    "cases": 13,
+    "maxAbsDifferences": {
+      "time_s": 0,
+      "J": 4.79120565444191e-8,
+      "peak_dT_K": 1.0302869668521453e-13,
+      "surface_peak_dT_K": 1.0302869668521453e-13,
+      "normal_pv_nm": 6.392952256462081e-8,
+      "fluid_dT_K": 2.7478019859472624e-15,
+      "absorbed_W": 1.3322676295501878e-15,
+      "liquid_removal_W": 8.038014698286133e-14,
+      "field_mm": 0,
+      "rms_nm": 5.684485770984793e-9,
+      "contrast_loss": 1.876666289035711e-8,
+      "score": 5.7839422140659735e-8,
+      "centroid_nm": 6.940730656879168e-8,
+      "cd_nm": 1.1381022346768077e-8
+    }
+  },
+  "archivedRun": {
+    "frames": 121,
+    "mirrors": 6,
+    "fields": 3,
+    "allFields": true,
+    "allDecisions": true,
+    "maxAbsDifferences": {
+      "time_s": 0,
+      "J": 1.966519391771726e-8,
+      "peak_dT_K": 5.417888360170764e-14,
+      "surface_peak_dT_K": 5.417888360170764e-14,
+      "normal_pv_nm": 2.5661787195208063e-8,
+      "fluid_dT_K": 1.0130785099704553e-15,
+      "absorbed_W": 1.3322676295501878e-15,
+      "liquid_removal_W": 4.8183679268731794e-14,
+      "dT_K": 5.417888360170764e-14,
+      "normal_nm": 3.783047594629885e-8,
+      "field_mm": 0,
+      "rms_nm": 2.3835610152289632e-9,
+      "contrast_loss": 3.98229216269641e-9,
+      "score": 2.4973244139303574e-8,
+      "centroid_nm": 4.187641877706483e-8,
+      "cd_nm": 8.491198855153925e-9,
+      "opd_nm": 5.148032300450467e-8,
+      "pupil_xy": 0,
+      "wafer": 3.150467220436326e-9,
+      "axis_nm": 0,
+      "target_power": 0,
+      "target_flow": 0,
+      "target_angle": 0,
+      "target_tin": 0,
+      "target_ir": 0
+    },
+    "firstFail_s": 117
+  },
+  "forecasts": {
+    "decisions": 25,
+    "candidates": 100,
+    "allChoicesMatch": true,
+    "allWarningsMatch": true,
+    "maxAbsDifferences": {
+      "predicted_J": 1.9993938282780732e-8,
+      "inputs_power": 0,
+      "inputs_flow": 0,
+      "inputs_angle": 2.7502326316927034e-14,
+      "inputs_tin": 0,
+      "inputs_ir": 0,
+      "actual_power": 0,
+      "actual_flow": 0,
+      "actual_angle": 2.7502326316927034e-14,
+      "actual_tin": 0,
+      "actual_ir": 0,
+      "field_mm": 0,
+      "rms_nm": 2.3933484083471512e-9,
+      "contrast_loss": 4.067138070773524e-9,
+      "score": 2.5320296970221534e-8,
+      "centroid_nm": 4.21418278051533e-8,
+      "cd_nm": 8.792298444859625e-9
+    }
+  },
+  "diagnostics": {
+    "probeReadings": 4356,
+    "frontProbeChecks": 1452,
+    "errors": {
+      "absorbed_W": 1.3322676295501878e-15,
+      "inlet_dT_K": 0,
+      "fluid_dT_K": 1.0130785099704553e-15,
+      "liquid_removal_W": 4.8183679268731794e-14,
+      "ir_W": 0,
+      "frontProbe_K": 2.5757174171303632e-14
+    },
+    "maxAbsHeatLedgerResidual_W": 0.00019282830682020241,
+    "maxAbsLiquidLedgerResidual_W": 0.000030134165529430135
+  },
+  "conditionalReplay": {
+    "reference_s": 0,
+    "time_s": 117,
+    "worst": {
+      "field_mm": 13,
+      "key": "centroid",
+      "axis": "x",
+      "value": -1.2017363663184142,
+      "unit": "nm",
+      "limit": 1.2,
+      "ratio": 1.0014469719320118
+    },
+    "trials": [
+      {
+        "id": "M1",
+        "value": -0.4714250759214451,
+        "relief": 0.7303112903969691,
+        "deltaJ": 0.13712784725025162
+      },
+      {
+        "id": "M2",
+        "value": -1.131383164976512,
+        "relief": 0.07035320134190215,
+        "deltaJ": 0.05862766778491846
+      },
+      {
+        "id": "M3",
+        "value": -1.206982950099956,
+        "relief": -0.005246583781541858,
+        "deltaJ": -0.00437215315128503
+      },
+      {
+        "id": "M4",
+        "value": -1.2070189928959394,
+        "relief": -0.005282626577525207,
+        "deltaJ": -0.004402188814604413
+      },
+      {
+        "id": "M5",
+        "value": -1.2027953950985193,
+        "relief": -0.001059028780105109,
+        "deltaJ": -0.0008825239834209242
+      },
+      {
+        "id": "M6",
+        "value": -1.1954749951056556,
+        "relief": 0.006261371212758604,
+        "deltaJ": 0.005217809343965429
+      },
+      {
+        "id": "M2.Ry",
+        "value": -1.2017363663184142,
+        "relief": 0,
+        "deltaJ": 0
+      }
+    ]
+  },
+  "opticalLedger": {
+    "launched": 1392,
+    "admitted": 1192,
+    "stopped": 200,
+    "blankLost": 0,
+    "closure": 4.933553565678039e-15,
+    "maxAbsNodeDifference_W_per_W": 1.3617579286417936e-16
+  },
+  "feedback120Steps": {
+    "samples": [
+      {
+        "time_s": 1.5,
+        "maxAbsSurfaceTemperatureChange_K": 2.4687205169016124e-8,
+        "maxAbsNormalChange_nm": 4.952948884362485e-10,
+        "maxAbsFluxChange_W_m2": 0.00024641704068883996,
+        "scoreChange": 1.0472667177907624e-10,
+        "xCentroidChangeAtPlus13mm_nm": -1.106741365219932e-10
+      },
+      {
+        "time_s": 10.5,
+        "maxAbsSurfaceTemperatureChange_K": 1.6649434231297278e-7,
+        "maxAbsNormalChange_nm": 3.6683930615399873e-9,
+        "maxAbsFluxChange_W_m2": 0.0004928405566353433,
+        "scoreChange": 7.926712619621412e-10,
+        "xCentroidChangeAtPlus13mm_nm": -9.367511211166857e-10
+      },
+      {
+        "time_s": 84,
+        "maxAbsSurfaceTemperatureChange_K": 0.0000011018240400062496,
+        "maxAbsNormalChange_nm": 4.2224525986789274e-8,
+        "maxAbsFluxChange_W_m2": 0.0004930558263183116,
+        "scoreChange": 9.410676016230468e-9,
+        "xCentroidChangeAtPlus13mm_nm": -1.0494488833501237e-8
+      },
+      {
+        "time_s": 117,
+        "maxAbsSurfaceTemperatureChange_K": 0.0000013401939868984414,
+        "maxAbsNormalChange_nm": 5.7242660611578344e-8,
+        "maxAbsFluxChange_W_m2": 0.000493119771491024,
+        "scoreChange": 1.0656151516741375e-8,
+        "xCentroidChangeAtPlus13mm_nm": -1.278738182008965e-8
+      },
+      {
+        "time_s": 180,
+        "maxAbsSurfaceTemperatureChange_K": 0.000001690635370366067,
+        "maxAbsNormalChange_nm": 8.411380214567998e-8,
+        "maxAbsFluxChange_W_m2": 0.0004931908639065341,
+        "scoreChange": 1.1468846761175655e-8,
+        "xCentroidChangeAtPlus13mm_nm": -1.3762615935775102e-8
+      }
+    ],
+    "iterations": {
+      "1": 6,
+      "2": 114
+    },
+    "maxResidual": 2.5598300104132736e-15,
+    "maxAbsLedgerResidual": 5.197231534026514e-15,
+    "maxFootprintRelativeL1": 0.0000015947074147426306,
+    "maxAbsThermalLedgerResidual_W": 0.00019262181892052256,
+    "checkedNodeLoads": 111840,
+    "maxAppliedNodeError_W": 0,
+    "maxIntegratedFluxError_W": 4.884981308350689e-15,
+    "interpretation": "Same E04 target sequence for both branches. Each 1.5 s step iterates forward optical absorption and projected heating. Imaging uses the fixed linear model in both branches. No new sensor or full-order verification."
+  }
+}

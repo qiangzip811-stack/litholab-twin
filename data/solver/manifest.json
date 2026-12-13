@@ -1,0 +1,10 @@
+{
+  "protocol": "litholab-solver/1",
+  "model": "G3-20261126-v1+M1-F01-v1",
+  "binary": "g3.bin",
+  "bytes": 7318440,
+  "sha256": "cdb19c01c3cff58eaa4be9dc7818f606efb00bc7e5b482e995efd2e4f90cb159",
+  "liftPrecision": 32,
+  "weights_sha256": "60e90f2630d63225cfc7b13f06369b5d1a4feee461071f18d4699a80254c4a4e",
+  "footprints_sha256": "8a04b1f69c7f1d90dede6340f22a65d68f4816e3fd7e9a69c1bd57c0345fe43a"
+}

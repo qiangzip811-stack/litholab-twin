@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.gz binary
+*.webp binary
+*.mp3 binary
+*.png binary
+*.zip binary
+app/*.js linguist-generated=true whitespace=-blank-at-eol
+index.html linguist-generated=true

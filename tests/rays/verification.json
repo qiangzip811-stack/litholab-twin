@@ -1,0 +1,285 @@
+{
+  "prescription": {
+    "pupil": [
+      {
+        "fieldIndex": 0,
+        "launched": 1517,
+        "admitted": 1300
+      },
+      {
+        "fieldIndex": 1,
+        "launched": 1517,
+        "admitted": 1299
+      },
+      {
+        "fieldIndex": 2,
+        "launched": 1517,
+        "admitted": 1300
+      }
+    ],
+    "minimumGeometrySamples": 932,
+    "maxUnitNormalError": 2.220446049250313e-16,
+    "maxRoundtrip_mm": 1.1368683772161603e-13,
+    "selectedRayMaxResidual_nm": 0.00000830643908147472,
+    "maxSegmentSumError_mm": 0,
+    "maxReflectionComponentError": 2.0816681711721685e-15
+  },
+  "archivedCheck": {
+    "comparedTimes_s": [
+      105,
+      117,
+      180
+    ],
+    "modes": {
+      "normal": {
+        "cases": 9,
+        "maxXYZComponent_nm": 0.29568923309852835,
+        "maxPath_nm": 0.010452361182231838,
+        "maxDirection_urad": 0.00010284779649905778
+      },
+      "vector": {
+        "cases": 9,
+        "maxXYZComponent_nm": 0.0004098410499864258,
+        "maxPath_nm": 0.000016393880902584483,
+        "maxDirection_urad": 1.746460997428475e-7
+      }
+    },
+    "centralField105To117s": {
+      "archive": {
+        "path_nm": -0.04446503543774565,
+        "M2toM3_nm": -0.04248417566013659,
+        "M3toM4_nm": 0.04698406090565994
+      },
+      "normal": {
+        "path_nm": -0.044619144772933765,
+        "M2toM3_nm": -0.03990684362604464,
+        "M3toM4_nm": 0.04335930531175792
+      },
+      "vector": {
+        "path_nm": -0.044465243405429004,
+        "M2toM3_nm": -0.042544429128786,
+        "M3toM4_nm": 0.04706406617173576
+      }
+    }
+  },
+  "actuator": {
+    "fixedDisplacementTime_s": 117,
+    "deltaM2Ry_urad": 0.005,
+    "uv": [
+      0.05,
+      0
+    ],
+    "centerRayChangedCells": [
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "centerRayWaferDeltaX_nm": -3.3819970230474277,
+    "forwardWorldDeltaX_nm": [
+      0,
+      0,
+      -0.00009802025857652552,
+      -5.668340942399652,
+      -8.454255035594826,
+      -14.140749176050349,
+      -19.878545353790855,
+      -3.8180304020585254
+    ],
+    "waferSingleRayDeltaX_nm": -3.8180304020585254,
+    "forwardM2outAngularDelta_urad": 0.009193952867633732,
+    "backwardWorldDeltaX_nm": [
+      -15.272125349241605,
+      -9.077222979492205,
+      0.000024555468769449362,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "M1WeightsUnchanged": true
+  },
+  "energy": [
+    {
+      "time_s": null,
+      "mode": "cold",
+      "launched": 1392,
+      "admitted": 1192,
+      "stopped": 200,
+      "blankLost": 0,
+      "closure_W_per_W": 4.933553565678039e-15,
+      "throughput": 0.10924254931323048,
+      "maxNodeVsCold_W_per_W": 1.3617579286417936e-16,
+      "max_relative_L1": 0,
+      "max_hit_shift_nm": 0
+    },
+    {
+      "time_s": 105,
+      "mode": "vector",
+      "launched": 1392,
+      "admitted": 1192,
+      "stopped": 200,
+      "blankLost": 0,
+      "closure_W_per_W": 4.642120021713936e-15,
+      "throughput": 0.10924254931323048,
+      "maxNodeVsCold_W_per_W": 1.0480101202657577e-8,
+      "max_relative_L1": 0.000001577212852436898,
+      "max_hit_shift_nm": 486.85467034680835
+    },
+    {
+      "time_s": 117,
+      "mode": "vector",
+      "launched": 1392,
+      "admitted": 1192,
+      "stopped": 200,
+      "blankLost": 0,
+      "closure_W_per_W": 4.7531423241764514e-15,
+      "throughput": 0.10924254931323048,
+      "maxNodeVsCold_W_per_W": 1.050317059020367e-8,
+      "max_relative_L1": 0.000001580494617071739,
+      "max_hit_shift_nm": 484.2225336275154
+    },
+    {
+      "time_s": 180,
+      "mode": "vector",
+      "launched": 1392,
+      "admitted": 1192,
+      "stopped": 200,
+      "blankLost": 0,
+      "closure_W_per_W": 5.1209037010835345e-15,
+      "throughput": 0.10924254931323048,
+      "maxNodeVsCold_W_per_W": 1.0581138384750666e-8,
+      "max_relative_L1": 0.0000015947074047628585,
+      "max_hit_shift_nm": 474.95415313218325
+    }
+  ],
+  "vectors": {
+    "samples": 121,
+    "components": 2796,
+    "rank": 21,
+    "bytes": 137213,
+    "sha256": "f3d16b4485432262fd47f70ed603f67c02d17f0badbe165007302a06d0cf5971",
+    "maxMeshComponent_mm": 2.842170943040401e-14,
+    "maxNormalComponent": 3.3306690738754696e-16,
+    "maxComponentVsPublicROM_nm": 8.864794939777987e-10,
+    "maxProjectionVsFloat32Record_nm": 4.979979245645083e-8
+  },
+  "guards": {
+    "invalidInputsRejected": true,
+    "nominalCacheProtected": true
+  },
+  "recheck": {
+    "samples": [
+      {
+        "time_s": 105,
+        "archiveFE": 0.9507023666675707,
+        "vectorROM": 0.9507019825532126,
+        "normalOnly": 0.9501115607740948,
+        "status": "pass",
+        "maxResidual_nm": 6.649651310269759e-7
+      },
+      {
+        "time_s": 117,
+        "archiveFE": 1.001382298732055,
+        "vectorROM": 1.0013796288130314,
+        "normalOnly": 1.0007614548412866,
+        "status": "overlimit",
+        "maxResidual_nm": 6.751651703452963e-7
+      },
+      {
+        "time_s": 180,
+        "archiveFE": 1.22842209803661,
+        "vectorROM": 1.2284168260908976,
+        "normalOnly": 1.2276673388074026,
+        "status": "overlimit",
+        "maxResidual_nm": 6.791725629582761e-7
+      }
+    ],
+    "maximumAbsoluteDifferenceVsThreeFECheckpoints": {
+      "score": 0.000005271945712426174,
+      "rms_nm": 0.0000018389223142012412,
+      "centroid_nm": 0.00001821510713995167,
+      "cd_nm": 0.000005763771046218835,
+      "edges_nm": 0.000019517999128026986,
+      "contrast_loss": 0.0000012195400523884459
+    },
+    "maxScoreErrorNormalOnly": 0.0007547592292074246
+  },
+  "gates": [
+    {
+      "M2Ry_urad": 0,
+      "linearJ": 0.8634108723460907,
+      "retraceJ": 0.8634002455213723,
+      "status": "pass",
+      "roots": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "M2Ry_urad": 0.00104023,
+      "linearJ": 1.0000307682316154,
+      "retraceJ": 0.9999628350440778,
+      "status": "pass",
+      "roots": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "M2Ry_urad": -0.005,
+      "linearJ": 3.5182935244408027,
+      "retraceJ": 3.5183088848746045,
+      "status": "overlimit",
+      "roots": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "M2Ry_urad": 0.005,
+      "linearJ": 3.5168638747228442,
+      "retraceJ": 3.5167966225179015,
+      "status": "overlimit",
+      "roots": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "M2Ry_urad": -0.09,
+      "linearJ": null,
+      "retraceJ": null,
+      "status": "missing-roots",
+      "roots": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "M2Ry_urad": 0.09,
+      "linearJ": null,
+      "retraceJ": null,
+      "status": "missing-roots",
+      "roots": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "trajectory": {
+    "frames": 121,
+    "firstFailed_s": 117,
+    "classificationChangesVsArchivedLinear": 0,
+    "largestAbsoluteJDifferenceVsArchivedLinear": 0.00006747406028284608,
+    "apertureChanges": 0,
+    "maximumResidual_nm": 7.016609515630989e-7
+  }
+}

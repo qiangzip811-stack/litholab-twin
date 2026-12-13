@@ -1,0 +1,2 @@
+export const vectorSHA256='f3d16b4485432262fd47f70ed603f67c02d17f0badbe165007302a06d0cf5971'
+export const vectorBytes=137213

@@ -1,0 +1,202 @@
+/* Scale the physical views independently of the instrument lists. */
+.alarm-item{grid-template-columns:32px 1fr auto}.alarm-item time{font:550 12px var(--fig);color:var(--muted)}
+#stage[data-type=surface] #floor,#stage[data-type=rays] #floor{opacity:.5}
+@media(min-width:1800px) and (min-height:980px){
+ :root{--rail:154px;--head:82px;--l:clamp(340px,19.5vw,494px);--r:clamp(360px,20vw,520px);--radius:18px}
+ body{font-size:16px}#tabs button,#tabs a{font-size:17px}.row-title h2{font-size:18px}
+ .gauge{height:8px}.quality .row-title,.row-title{margin-bottom:18px}
+ .indicator>span,.mirror-row,.mirror-row strong,.alarm-item b,.wafer-caption,.kv,.kv strong{font-size:16px}
+ .alarm-item time,.alarm-item small,.condition,.subtle,.explain,#stageText p,#toolbar button,.text-link,.tag,.thumbs button,.seg button{font-size:14px}
+ #toolbar button{height:42px}#viewTools .tool{width:38px;height:38px}
+}
+@media(min-width:2400px){
+ :root{--rail:clamp(180px,8.3vw,296px);--head:clamp(98px,4.35vw,140px);--l:18.8%;--r:19.5%;--pad:clamp(26px,1.2vw,50px);--gap:clamp(22px,1vw,42px)}
+ #workbench{max-width:none}.mast{padding-inline:var(--gap)}
+ #tabs button,#tabs a,.row-title h2,.indicator>span,.mirror-row,.mirror-row strong,.alarm-item b,.wafer-caption,.kv,.kv strong,.card h3{font-size:clamp(19px,.78vw,30px)}
+ .alarm-item time,.alarm-item small,.condition,#stageText p,#toolbar button,.text-link,.tag,.thumbs button,.seg button,.subtle,.explain,.kv small,#eventList button,#railTools button,#arrival,.card .softbtn,.card p,.card small{font-size:clamp(15px,.62vw,24px)}
+ #brand strong,#stageText h1,.indicator .indicator-value{font-size:clamp(36px,1.35vw,52px)}#brand img{width:58px;height:58px}
+ #markers button{font-size:21px;padding:10px 15px}#viewTools .tool{width:50px;height:50px}.tool svg.icon,#tabs svg.icon,#toolbar svg.icon,.row-title svg.icon{width:27px;height:27px}
+ .mirror-row{grid-template-columns:60px 1fr 106px}.mirror-row .bar{height:13px}
+ #toolbar button,.seg button,.primary,.headTools .tool{min-height:58px;font-size:21px}.headTools .tool{width:54px}
+ .alarm-item{grid-template-columns:50px 1fr auto}.event-icon{height:48px;width:48px}
+ #player{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:10px}#player .clock strong{font-size:34px}#player .clock small,#ticks,.speed select,#eventList,#eventList .chart-label{font-size:19px}#play{width:56px;height:56px}#rail{grid-template-columns:18.5% 1fr 11%}
+}
+@media(max-width:1250px){
+ :root{--head:63px;--l:236px;--r:248px;--pad:15px;--gap:12px}
+ #brand strong{font-size:22px}#brand img{width:30px;height:30px}.mast{padding-inline:19px}#tabs{gap:18px}#tabs a,#tabs button,#import{font-size:14px}
+ #rail{grid-template-columns:227px 1fr 125px}#player{gap:6px 8px}.clock strong{font-size:19px}
+ .indicator>span,.mirror-row,.mirror-row strong,.alarm-item b{font-size:12.5px}.alarm-item{gap:6px}.alarm-item time,.alarm-item small{font-size:11px}
+ #toolbar{gap:2px}#toolbar button{padding:5px 8px;gap:4px}#markers button{font-size:12px;min-height:30px;padding:5px 9px}
+ .headTools{gap:2px}.condition{font-size:11.5px}
+}
+@media(max-height:820px) and (min-width:961px){
+ :root{--head:60px;--pad:14px;--rail:105px;--gap:12px;--radius:13px}
+ #rail{padding-block:11px}.indicator{padding-block:5px}
+ .row-title{margin-bottom:9px}.row-title h2{font-size:15px}.gauge{margin-block:9px 5px}
+ .alarm-item{min-height:35px}.alarm-list{gap:3px}.wafer-caption{margin-top:7px}
+ .thumbs{gap:7px}.thumbs canvas{max-width:88px;margin:auto}
+ #left .signals,#right .quality{min-height:287px}
+ #left .mirrors,#right .alarms{min-height:215px}
+ .mirror-list{min-height:143px;gap:2px}.mirror-row{min-height:19px}
+ .alarm-item b{font-size:12px}.alarm-item small{margin-top:0}
+ #eventList{min-height:18px}.indicator .indicator-value{font-size:22px}.stage-corner{display:none}
+}
+@media(max-height:717px) and (min-width:961px){
+ :root{--rail:91px;--head:56px;--gap:9px;--pad:11px}
+ #rail{padding-block:8px}#player{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+ #arrival,#eventList .chart-label,.alarm-item small{display:none}
+ #player .clock strong{font-size:17px}.keyset{grid-template-rows:repeat(4,minmax(40px,1fr))}
+ #left .signals,#right .quality{min-height:246px}
+ #left .mirrors,#right .alarms{min-height:198px}
+ .thumbs canvas{max-width:66px}.indicator .indicator-value{font-size:20px}.indicator svg.spark{height:30px}
+ .scorebox strong{font-size:23px}.wafer-block,.thumbs button{gap:3px}.mirror-row{min-height:18px}
+ .alarm-item{min-height:31px}.event-icon{width:27px;height:27px}.mirror-list{min-height:129px}
+ #railTools{gap:0}#railTools #guide{min-height:31px}
+}
+@media(max-width:1090px){
+ :root{--l:209px;--r:226px;--pad:13px;--gap:10px}
+ #tabs .icon{display:none}#tabs{gap:16px}#brand{gap:8px}#brand strong{font-size:21px}
+ .indicator .indicator-value{font-size:21px}.keyset .indicator{grid-template-columns:1fr 30%}
+ #rail{grid-template-columns:223px 1fr 117px}
+ #stageText h1{font-size:21px}.stage #toolbar button{font-size:12px}
+ .alarm-item .event-icon{width:27px;height:27px}.alarm-item{grid-template-columns:27px 1fr auto}
+ .alarm-item time{font-size:10.5px}.alarm-item b{font-size:12px}
+}
+@media(max-width:960px), (max-height:625px){
+ body{overflow:auto}
+ #main{height:auto;overflow:visible;padding-bottom:calc(var(--gap) + env(safe-area-inset-bottom))}
+ .mast{position:sticky;top:0}.headTools .tool{width:32px}#import{margin:0}
+ #workbench{height:auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:clamp(412px,51dvh,650px) 111px auto}
+ #left,#right{grid-row:3;overflow:visible}
+ #left{grid-column:1}#right{grid-column:2}
+ #stage{grid-row:1;grid-column:1/-1}
+ #rail{padding-block:11px;grid-template-columns:225px 1fr 109px;gap:13px}
+ #railTools button{padding:6px}#railTools #guide{font-size:12px}
+ #railTools{padding-left:10px}
+ #stageText h1{font-size:24px}
+ .card{padding:17px}
+ .mirror-row,.mirror-row strong,.indicator>span,.alarm-item b{font-size:14px}
+ .indicator{padding-block:10px}.indicator svg.spark{height:34px}
+ .alarm-item time,.alarm-item small{font-size:12px}
+ .alarm-item{grid-template-columns:32px 1fr auto;gap:10px}
+ .thumbs canvas{max-width:125px;margin:auto}
+ .indicator .indicator-value{font-size:24px}
+ .alarm-item .event-icon{width:32px;height:32px}
+ .quality .condition{font-size:13px}
+ #eventList .chart-label{display:none}
+ .headTools{gap:4px}
+ .mast{padding-inline:14px}
+ #brand strong{font-size:21px}
+ #tabs{gap:16px}#tabs a,#tabs button{font-size:13px}
+ #brand img{width:29px;height:29px}
+ #import{font-size:13px;padding-inline:10px}
+ .row-title{margin-bottom:11px}
+}
+@media(max-width:800px){
+ #full{display:none}
+ #brand{gap:6px}#tabs{gap:12px}
+ #rail{grid-template-columns:178px 1fr 107px}
+ #player{gap:4px;grid-template-columns:auto auto;padding-right:10px}
+ #player .playgroup{gap:0}
+ #player .tool{width:21px}
+ #player #play{width:34px;height:34px}
+ #player .clock strong{font-size:17px}#player .clock small{font-size:11px}
+ #arrival{font-size:11px}
+ #eventList{gap:9px}.seriesKey{font-size:11px}
+}
+@media(max-width:735px){
+ :root{--head:98px;--gap:10px;--pad:14px;--radius:13px}
+ .mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 44px;gap:0;position:relative;padding:0 var(--gap)}
+ #brand{padding-left:3px;justify-self:start}#brand strong{font-size:22px}
+ #import{gap:6px;padding:6px 12px;min-height:34px;font-size:13px}
+ #tabs{grid-row:2;grid-column:1/-1;display:flex;gap:4px;justify-content:space-between}
+ #tabs button,#tabs a{font-size:13.5px;padding:0 2px;line-height:1;min-width:0}
+ #tabs [aria-current]:after{height:3px}
+ #workbench{grid-template-rows:clamp(342px,52dvh,545px) 120px auto;gap:var(--gap)}
+ #rail{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:38px 1fr;padding:10px 12px 8px;gap:5px 4px}
+ #railTools,#player{display:flex;align-items:center;border:0;padding:0}
+ #railTools{grid-row:1;grid-column:2;flex-direction:row;gap:3px}
+ #history{grid-column:1/-1;grid-row:2;flex-direction:column;gap:1px}
+ #player{justify-content:flex-start;gap:9px;grid-row:1;grid-column:1}
+ #arrival{display:none}
+ #player .clock{gap:4px}#player .clock strong{font-size:18px}
+ #player .playgroup{gap:4px}#player .playgroup .tool{width:26px}
+ #railTools .icon{width:16px;height:16px}
+ #railTools #guide{font-size:12px;min-height:34px;gap:5px;padding-inline:9px}
+ #events{font-size:0!important;gap:0}#events svg{width:18px!important;height:18px!important}
+ #eventList{height:17px;min-height:17px;gap:10px}
+ #eventList button{font-size:11px;gap:3px}
+ #eventList svg{width:13px;height:13px}
+ #ticks{font-size:10px}#timeline{min-height:34px}
+ #track{height:calc(100% - 12px)}
+ .speed select{font-size:12px;padding:2px 17px 2px 6px}
+ .speed .icon{right:3px;width:12px}
+ .stage #toolbar button{font-size:12px;padding:6px 9px;gap:4px}
+ #toolbar{padding:4px;gap:2px;bottom:11px;max-width:calc(100% - 16px);border-radius:11px}
+ #toolbar .tool{height:34px;width:30px}
+ #viewTools{top:10px;right:10px;border-radius:9px;padding:2px}
+ #viewTools .tool{width:29px;height:32px}
+ #viewTools .tool svg{width:16px;height:16px}
+ #stageTitle{left:13px;top:11px;gap:7px;max-width:calc(100% - 56px)}
+ #stageText h1{font-size:20px}
+ #stageText p{font-size:11px;margin-top:2px;line-height:1.3}
+ #sourceTag .tag{font-size:10.5px;gap:4px;padding:4px 6px}
+ #sourceTag{padding:0}
+ #markers button{min-height:26px;padding:4px 7px;gap:3px;font-size:11.5px;border-radius:6px}
+ #corner{display:none}
+ .card{padding:14px}
+}
+@media(max-width:560px){
+ #workbench{grid-template-columns:1fr;grid-template-rows:clamp(330px,50dvh,472px) 122px auto auto}
+ #left,#right{grid-column:1;display:contents}
+ #left .signals,#right .quality,#left .mirrors,#right .alarms{min-height:0}
+ .signals{grid-row:3}.quality{grid-row:4}.mirrors{grid-row:5}.alarms{grid-row:6}
+ .keyset{display:grid;grid-template-columns:1fr 1fr;gap:11px 21px;grid-template-rows:auto auto}
+ .signals .row-title{margin-bottom:12px}.keyset .indicator{grid-template-columns:1fr 30%;align-items:center;padding:0;border:none;gap:5px}
+ .indicator>span{font-size:12px;grid-column:1/-1}.indicator .indicator-value{font-size:21px}.indicator .indicator-value small{font-size:11px}
+ .indicator svg.spark{width:100%;grid-row:2;height:22px}
+ .mirror-list{min-height:196px}.alarm-list{gap:8px}
+ .thumbs{gap:12px}.thumbs button{gap:7px}
+ .quality .row-title{margin-bottom:12px}
+ .wafer-caption{font-size:14px}.condition{font-size:13px}
+ .quality .scorebox strong{font-size:30px}.row-title h2{font-size:15px}
+ .alarm-item b{font-size:13.5px}
+ .card{padding:15px}
+ #stageText h1{font-size:18px}
+}
+@media(max-width:400px){
+ :root{--gap:8px}
+ #rail{padding-inline:10px}
+ .stage #toolbar button{font-size:11.5px;padding-inline:7px}
+ #tabs button,#tabs a{font-size:13px}
+ #player{gap:6px}
+ #player .playgroup .tool{width:23px}
+ #player .clock strong{font-size:17px}
+}
+@media(max-width:365px){
+ #brand strong{font-size:19px}#brand img{width:27px;height:27px}
+ #import{padding-inline:8px;font-size:12px}#tabs button,#tabs a{font-size:12px;letter-spacing:-.25px}
+ #player .clock small{display:none}
+ #railTools #guide{font-size:11px;gap:3px;padding-inline:7px}
+ #railTools{gap:1px}#railTools #events{padding:4px}
+ #toolbar button .icon{width:14px;height:14px}.stage #toolbar button{padding-inline:6px;font-size:11px}
+ #player #play{width:32px;height:32px}.headTools{gap:2px}
+ .keyset{gap:11px 15px}.indicator .indicator-value{font-size:19px}
+ .card{padding:12px}.indicator .indicator-value small{margin-left:3px}
+}
+@media(max-height:510px) and (min-width:561px){
+ :root{--head:48px;--gap:6px}
+ .mast{position:relative;display:flex;gap:6px;padding-inline:10px;height:48px}
+ #brand strong{font-size:18px}#brand img{width:24px;height:24px}
+ #tabs{height:48px;gap:8px}#tabs a,#tabs button{font-size:11px}
+ #full,#import span{display:none}#import{min-height:30px;width:32px}
+ #workbench{grid-template-rows:max(258px,calc(100dvh - 136px)) 68px auto}
+ #rail{padding:6px 10px;display:flex;gap:12px;align-items:center}
+ #player{display:flex;padding:0;border:none;gap:6px}#arrival,.seriesKey,#eventList{display:none}
+ #history{flex:1}#timeline{height:52px;min-height:52px}#railTools{display:flex;flex-direction:row;border:none;padding:0}
+ #events{font-size:0!important;gap:0}#stageText h1{font-size:17px}#stageText p{display:none}
+ #stageTitle{top:9px;left:12px}#toolbar{bottom:6px}
+ #markers button{min-height:22px;font-size:10px;padding:3px 6px}
+ #viewTools{top:8px;right:8px}#viewTools .tool{height:26px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
