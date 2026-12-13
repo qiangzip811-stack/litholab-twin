@@ -81,13 +81,13 @@ export function dashboard(s){
  swap($('right'),`<div class="card quality">${front}
   <button class="scorebox" data-action="diagnose" title="查看成像判据"><strong>${fmt(f.score,Math.abs(f.score-1)<.001?6:3)}</strong><small>${run.native?'/ 1.000  ·  J':'J'}</small>${icon('ChevronRight',15)}</button>${bar}
   <div class="condition"><span>${cause}</span><strong>${hadReason?fmt(diag.v,3)+' '+diag.unit:''}</strong></div>
-  <div class="wafer-block"><div class="wafer-caption">晶圆空中像<button class="text-link" data-action="inspectImage">对照 ${icon('ArrowRight',14)}</button></div>
+  <div class="wafer-block"><div class="wafer-caption">晶圆空中像${s.fieldError?'<button class="text-link" data-action="retryFields">重试加载</button>':'<button class="text-link" data-action="inspectImage">对照 '+icon('ArrowRight',14)+'</button>'}</div>
   <div class="thumbs" style="grid-template-columns:repeat(${Math.min(3,f.fields.length)},1fr)">${stamp}</div></div></div>
   <div class="card alarms">${rowTitle('运行事件','History','<button class="text-link" data-action="events">全部 '+icon('ChevronRight',14)+'</button>')}<div class="alarm-list">${items}</div></div>`)
  all('canvas.preview',$('right')).forEach((cv,j)=>{
    const w=f.fields[j]?.wafer
    if(w)wafer(cv,w,[0,run.limits?.max||1.1])
-   else{cv.width=cv.height=90;const c=cv.getContext('2d');c.fillStyle='#57728e';c.font='12px sans-serif';c.textAlign='center';c.fillText(run.packaged?'读取中…':'无此场',45,49)}
+   else{cv.width=cv.height=90;const c=cv.getContext('2d');c.fillStyle='#57728e';c.font='12px sans-serif';c.textAlign='center';c.fillText(s.fieldError?'未载入':run.packaged?'读取中…':'无此场',45,49)}
  })
  const p=parts.find(v=>v.id===s.part)
  swap($('stageText'),`<h1>${p?p.title:'EUV 光刻机'}</h1><p>${p?esc(p.key):'13.5 nm　/　0.33 NA　/　六镜投影'}</p>`)

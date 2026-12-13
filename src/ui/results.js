@@ -1,5 +1,5 @@
 import {esc,fmt,signed,mini,tag,time,fieldName,icon} from './kit.js'
-import {options,finite} from '../record.js'
+import {options,finite,decisionWindow} from '../record.js'
 import {modal} from './modals.js'
 import {actuatorTable} from './control.js'
 function table(head,rows){
@@ -14,9 +14,23 @@ export function showResult(s,job,result,archive=false){
    const best=result.candidates.find(x=>x.id===result.best)
    s.candidates=result.candidates
    const held=result.candidates[0]
-   const main=`<div class="bigline">${tag(archive?'历史决策':'浏览器预测')}<strong>${time(t)} → ${time(t+result.horizon)}</strong></div>
+   const windowData=archive?decisionWindow(r,result):null
+   const start=windowData?`<p class="forecast-now">${time(t)} 存档 J <b>${fmt(f.score,6)}</b>　关注线 0.90 · 限值 1.00</p>`:''
+   let outcome=''
+   if(windowData){
+    const {horizon,later,index,changes}=windowData
+    const cause=changes.length?time(changes[0].time)+' 再次调控，后续轨迹随之更新。':'预测按当前候选推进，存档按后续生效值推进。'
+    outcome=later?`<section class="decision-outcome">
+      <div>${time(horizon)} 预测 · ${options[best.id]}<b>${fmt(best.score,6)}</b></div>
+      <div>${time(horizon)} 存档 · 自动调控<b>${fmt(later.score,6)}</b></div>
+      <p>${cause}</p>
+      <button class="text-link" data-action="decisionEnd:${index}">查看 ${time(horizon)} 存档成像 ${icon('ArrowRight',14)}</button>
+     </section>`:end('本次预测的终点超出 E04 存档时段，尚无同一时刻的存档帧可对照。')
+   }
+   const main=`<div class="bigline">${tag(archive?'历史决策':'浏览器预测')}<strong>${time(t)} → ${time(t+result.horizon)}</strong></div>${start}
    <div class="forecast-grid">${result.candidates.map((c,j)=>`<button class="forecast ${c.id===best.id?'best':''}" data-action="proposal:${j}"><span>${options[c.id]||esc(c.id)} ${c.id===best.id?'· 建议':''}</span><b>${fmt(c.score,6)}</b><small>${!finite(c.score)?'交点缺失':c.passed?'满足研究判据':'仍超限'}</small></button>`).join('')}</div>
    <div class="callout"><h3>${(archive&&result.applied?'已采纳 · ':'推荐 · ')+options[best.id]}</h3><p>${esc(result.reason||(finite(best.score)&&finite(held.score)?'在已比较的四条路径中，该候选相对保持原目标的 J 变化为 '+signed(best.score-held.score,6)+'。':'本时刻存在缺失的成像交点，请检查各场。'))}</p></div>
+   ${outcome}
    ${actuatorTable(best.inputs,best.actual)}
    ${end('表中是建议目标及预测终点的生效值。每个候选都从同一热状态出发，按固定名义光斑计算。点选卡片可以载入该方案。之后若再次调控，轨迹会随之改变。')}`
    modal('四路策略对照',main);return

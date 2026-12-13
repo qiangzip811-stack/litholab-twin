@@ -20,7 +20,7 @@ if(!offline){
  const cn=`app/engine-${digest(worker)}.js`
  const res=await build({...config,entryPoints:['src/main.js'],metafile:true,format:'esm',splitting:true,outdir:'app',entryNames:'[name]-[hash]',chunkNames:'chunk-[hash]',define:{__ENGINE__:JSON.stringify('./'+cn),__OFFLINE__:'false'}})
  const entry=Object.entries(res.metafile.outputs).find(([,o])=>o.entryPoint==='src/main.js')[0]
- // Retain one generation for clients with the previous cached HTML.
+ // Keep the two preceding generations usable while cached HTML expires.
  const roll=JSON.parse(await get('app/entries.json').catch(()=>'[]'))
  const files=new Set([path.basename(cn)])
  await writeFile(cn,worker)
@@ -29,9 +29,9 @@ if(!offline){
  const html=title.replace('</head>',()=>preload+'\n</head>').replace('/* CSS */',()=>css).replace('<!-- APP -->',`<script type="module" src="./${entry}"></script>`)
  await writeFile('index.html',html)
  const active={main:path.basename(entry),resources:[...files].sort()}
- const prev=roll.find(g=>g.main!==active.main)
  const present=new Set(await readdir('app'))
- const history=prev&&prev.resources.every(f=>present.has(f))?[active,prev]:[active]
+ const previous=roll.filter(g=>g.main!==active.main&&g.resources.every(f=>present.has(f)))
+ const history=[active,...previous.slice(0,2)]
  await writeFile('app/entries.json',JSON.stringify(history,null,2)+'\n')
  const keep=new Set(history.flatMap(g=>g.resources))
  for(const f of present)if(/^(main|engine|chunk)-[\w-]+\.js$/.test(f)&&!keep.has(f))await unlink('app/'+f)

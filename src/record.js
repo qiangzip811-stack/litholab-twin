@@ -25,7 +25,17 @@ builtIn.packaged=true
 builtIn.kind='仿真存档'
 builtIn.allControls=true
 builtIn.frames.forEach((f,i)=>{f._index=i})
-const inFlight=new Map()
+const inFlight=new Map(),failed=new Set()
+export function waitingForFields(s){
+ const {run,i,page}=s
+ const current=run.frames[i],base=run.frames[0]
+ if(run!==builtIn||!current||page==='data'||page==='local')return []
+ const frames=current.mirrors[0].dT_K?[]:[current]
+ const reference=page==='inspect'&&(s.diff||s.localLight||s.layer==='rays'&&!s.cold||!s.lite&&['opd','image'].includes(s.layer))
+   ||page==='control'&&['image','rays'].includes(s.ctrlView)
+ if(reference&&current!==base&&!base.mirrors[0].dT_K)frames.push(base)
+ return frames
+}
 export function binary(path){
  const text=globalThis.__EUV_FILES?.[path.replace(/^\.\//,'')]
  if(!text)return null
@@ -36,14 +46,21 @@ export function binary(path){
 async function get(path,sha256){
  let data=binary(path)
  if(!data){
-   const req=await fetch('./'+path+'?v='+sha256.slice(0,12))
-   if(!req.ok)throw Error('数据段请求失败，HTTP '+req.status)
-   data=new Uint8Array(await req.arrayBuffer())
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000)
+   try{
+    const req=await fetch('./'+path+'?v='+sha256.slice(0,12),{signal:controller.signal,cache:failed.has(path)?'reload':'default'})
+    if(!req.ok)throw Error('数据段请求失败，HTTP '+req.status)
+    data=new Uint8Array(await req.arrayBuffer())
+   }catch(e){
+    if(controller.signal.aborted)throw Error('等待物理场超时')
+    if(e instanceof TypeError)throw Error('网络连接中断')
+    throw e
+   }finally{clearTimeout(timer)}
  }
  if(globalThis.crypto?.subtle){
    const actual=await crypto.subtle.digest('SHA-256',data)
    const s=Array.from(new Uint8Array(actual),v=>v.toString(16).padStart(2,'0')).join('')
-   if(s!==sha256)throw Error('分段文件校验失败，请刷新后再试')
+   if(s!==sha256)throw Error('物理场文件校验失败')
  }
  return data
 }
@@ -51,9 +68,15 @@ export function unpackFields(run,ch,raw){
  const buf=gunzipSync(raw)
  if(buf.byteLength%4!==0)throw Error('场数组不是完整的数值')
  const values=new Float32Array(buf.buffer,buf.byteOffset,buf.byteLength/4)
+ // Validate the entire chunk before exposing even its first surface.
+ const frames=run.frames.slice(ch.fromSeq,ch.fromSeq+ch.count)
+ const expected=frames.reduce((sum,f)=>sum+f.mirrors.reduce((n,m)=>n+2*m.grid[0]*m.grid[1],0)+
+   f.fields.reduce((n,_,i)=>n+run.layout[i].pupil_xy.length/2+run.layout[i].shape[0]*run.layout[i].shape[1],0),0)
+ if(frames.length!==ch.count||values.length!==expected)throw Error('场数组长度与网格不匹配')
+ if(!values.every(Number.isFinite))throw Error('物理场含有无效数值')
  let k=0
  const take=count=>{const s=values.subarray(k,k+count);k+=count;return s}
- for(const f of run.frames.slice(ch.fromSeq,ch.fromSeq+ch.count)){
+ for(const f of frames){
    for(const m of f.mirrors){
      const n=m.grid[0]*m.grid[1]
      m.dT_K=take(n);m.normal_nm=take(n)
@@ -64,14 +87,17 @@ export function unpackFields(run,ch,raw){
      r.wafer={shape,axis_nm,data:take(shape[0]*shape[1])}
    })
  }
- if(k!==values.length)throw Error('场数组长度与网格不匹配')
 }
 export async function fetchFrame(f){
  if(!f||f._index==null||f.mirrors[0].dT_K)return f
  const ch=builtIn.chunks.find(c=>f._index>=c.fromSeq&&f._index<c.fromSeq+c.count)
  if(!ch)throw Error('超出已存帧范围')
  if(!inFlight.has(ch.file)){
-   const wait=get('data/e04/'+ch.file,ch.sha256).then(data=>unpackFields(builtIn,ch,data)).finally(()=>inFlight.delete(ch.file))
+   const path='data/e04/'+ch.file
+   const wait=get(path,ch.sha256).then(data=>{
+    unpackFields(builtIn,ch,data)
+    failed.delete(path)
+   }).catch(e=>{failed.add(path);throw e}).finally(()=>inFlight.delete(ch.file))
    inFlight.set(ch.file,wait)
  }
  await inFlight.get(ch.file)
@@ -117,6 +143,18 @@ export function diagnose(f,limits=physicalGates){
    if(finite(r.contrast_loss))add('image','边缘裕量损失',100*Math.max(0,r.contrast_loss),100*limits.contrastLoss,'%')
  }
  return rows[largest(rows,x=>x.ratio)]||{fi:0,metric:'image',name:'未提供独立判据',v:null,unit:'',ratio:null}
+}
+// Only compare a recorded decision with an exact endpoint in the same run.
+// A branch or an incomplete archive must not silently snap to a nearby frame.
+export function decisionWindow(run,decision){
+ if(run!==builtIn||!run.decisions.includes(decision))return null
+ const now=run.frames.find(f=>f.seq===decision.seq)
+ if(!now||now.time_s!==decision.time||!finite(decision.horizon)||decision.horizon<=0)return null
+ const horizon=now.time_s+decision.horizon
+ const index=run.frames.findIndex(f=>f.time_s===horizon)
+ const later=index<0?null:run.frames[index]
+ const changes=run.decisions.filter(d=>d.applied&&d.time>now.time_s&&d.time<horizon)
+ return {now,horizon,index,later,changes}
 }
 export function quality(f,run){
  if(!f)return ['未知','muted']

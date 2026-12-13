@@ -6,7 +6,7 @@ import {lessonView,lessonAction,phaseFor} from './ui/learn.js'
 import {stopLesson,pauseLesson} from './ui/lessonVoice.js'
 import {instrumentView} from './model/interface.js'
 import {$,all,fieldName,esc,icon,insertIcons,toast,swap,download} from './ui/kit.js'
-import {builtIn,fetchFrame,closest,largest,clamp,diagnose,finite,quality,events,extrema} from './record.js'
+import {builtIn,fetchFrame,waitingForFields,closest,largest,clamp,diagnose,finite,quality,events,extrema} from './record.js'
 import {dashboard,timeline} from './ui/home.js'
 import {analysis} from './ui/inspect.js'
 import {control,controlChanged,copyInput,readControls} from './ui/control.js'
@@ -68,27 +68,41 @@ function updateLessonTime(f,playing){
  if($('cuePlay'))swap($('cuePlay'),icon(playing?'Pause':f>=1?'RotateCcw':'Play',15))
 }
 function updateScene(view){
- const opt=instrumentView(s,view)
+ const opt=instrumentView(s,view),wasPending=lastOpt?.kind==='pending'
  lastOpt=opt
  $('firstModel').hidden=!!(s.lite||scene||s.page!=='home'||opt.part||opt.explode||opt.shell)
  $('stage').dataset.type=opt.kind
+ $('stage').dataset.fields=s.fieldWait?(s.fieldError?'failed':'loading'):'ready'
+ $('visual').setAttribute('aria-busy',String(!!s.fieldWait&&!s.fieldError))
  $('stage').dataset.macro=opt.lesson?.micro?.[0]||''
  if(!opt.lesson?.micro||s.lite)$('lensArea').hidden=true
  if(opt.kind==='flat'||opt.kind==='pending'){
+  if(opt.waiting&&!scene&&!s.lite)launch()
   scene?.suspend(true)
   $('visual').hidden=$('labels').hidden=$('liteScene').hidden=true
   $('load').hidden=opt.kind==='flat'
-  if(opt.kind==='pending')swap($('load'),opt.error?esc(opt.error):'<span></span>读取原生物理场')
+  if(opt.waiting){
+   $('scienceView').hidden=$('legend').hidden=$('viewTools').hidden=$('floating').hidden=true
+   $('corner').textContent=''
+   const text=esc(s.run.frames[s.i].time_s)+' s'
+   swap($('load'),s.fieldError?
+     `<div class="fieldIssue"><strong>${text} 物理场未载入</strong><small>${esc(s.fieldError.message)}</small><button class="softbtn" data-action="retryFields">重新载入此帧</button></div>`:
+     '<span></span>正在读取 '+(s.fieldReference?esc(s.run.frames[0].time_s)+' s 起点参考场':text+' 的物理场'))
+  }else if(opt.kind==='pending')swap($('load'),opt.error?esc(opt.error):'当前记录缺少完整光学数据')
   return
  }
  $('scienceView').hidden=opt.kind!=='imaging'
  $('liteScene').hidden=!s.lite
  $('visual').hidden=$('labels').hidden=s.lite
  if(s.lite){$('load').hidden=true;showLite(s,opt);return}
- if(!scene){launch();return}
+ if(!scene){
+  if(scenePromise&&wasPending)swap($('load'),'<span></span>载入三维模型')
+  $('load').hidden=false;launch();return
+ }
  try{
   $('load').hidden=true
   scene.suspend(false)
+  if(wasPending)scene.resize()
   scene.show(opt)
  }catch(e){console.warn(e);loadFailure()}
 }
@@ -96,6 +110,10 @@ function refresh(){
  const serial=++latestRender
  if(s.page!=='learn'&&s.reading)stopLesson(s)
  const r=s.run,f=r.frames[s.i]
+ const requests=waitingForFields(s)
+ s.fieldWait=requests.length>0
+ s.fieldReference=s.fieldWait&&requests[0]!==f
+ if(!s.fieldWait||s.fieldError?.frame!==f)s.fieldError=null
  document.body.dataset.page=s.page
  $('rail').hidden=s.page==='local';$('localRail').hidden=s.page!=='local'
  $('workbench').hidden=s.page==='data';$('dataPage').hidden=s.page!=='data'
@@ -126,11 +144,14 @@ function refresh(){
  if(s.page==='local')return
  timeline(s)
  if(s.guiding)guideCaption(s)
- const missing=f._index!=null&&!f.mirrors[0].dT_K
- const base=r.frames[0]
- const needsRef=f!==base&&base._index!=null&&!base.mirrors[0].dT_K&&s.page!=='home'
- if(missing||needsRef){
-   Promise.all([fetchFrame(f),needsRef&&fetchFrame(base)]).then(()=>{if(latestRender===serial)refresh()}).catch(e=>{if(latestRender===serial){stop();$('load').hidden=true;toast('物理场未载入。'+e.message+'，切换帧可重试。',7000)}})
+ if(s.fieldWait&&!s.fieldError){
+   Promise.all(requests.map(fetchFrame)).then(()=>{if(latestRender===serial)refresh()},e=>{
+    if(latestRender!==serial)return
+    s.fieldError={frame:f,message:e.message}
+    stop()
+    if(s.page==='home'||s.page==='learn')toast('本帧物理场未载入。可在成像质量或镜面视图中重试。',5500)
+    refresh()
+   })
  }
  if(s.playing&&r.packaged&&s.i%11>=5&&prefetch!==Math.floor(s.i/11)){
    prefetch=Math.floor(s.i/11);const next=r.frames[(prefetch+1)*11];if(next)fetchFrame(next).catch(()=>{prefetch=-1})
@@ -191,7 +212,7 @@ function go(page,keep=false){
  homePosition();refresh()
 }
 function stepTime(t){
- if(s.playing&&!['data','local'].includes(s.page)&&!s.cinema&&!modalEl.open&&!document.hidden){
+ if(s.playing&&!['data','local'].includes(s.page)&&!(s.fieldWait&&['inspect','control'].includes(s.page))&&!s.cinema&&!modalEl.open&&!document.hidden){
   const dt=Math.min(.3,Math.max(0,(t-lastTime)/1000)),r=s.run.frames
   if(t>(s.holdUntil||0)&&!audioPending(s,t)){
     s.playTime+=dt*(s.guiding?Math.max((r.at(-1).time_s-r[0].time_s)/32,.01):Number($('speed').value))
@@ -299,6 +320,7 @@ async function act(action){
  const [key,arg,extra]=action.split(':'),j=Number(arg)
  if(key==='cinema'||key==='endCinema'){film(key==='cinema');return}
  if(key==='copyView'){await copyView();return}
+ if(key==='retryFields'){s.fieldError=null;refresh();return}
  if(key==='close'||key==='cancelJob'){cancel();return}
  if(key==='bridge'||key==='connectLocal'||key==='disconnect'){await liveAction(s,key);return}
  if(key==='fullscreen'){
@@ -366,6 +388,11 @@ async function act(action){
    download(new Blob([JSON.stringify(s.check.result,(_,v)=>ArrayBuffer.isView(v)?Array.from(v):v)],{type:'application/json'}),'LithoLab-recheck.json');return
  }
  if(key==='event'){const e=s.events[j];openEvent(e.i,e.key);return}
+ if(key==='decisionEnd'&&s.run===builtIn&&s.run.frames[j]){
+  close();seek(j)
+  s.fi=diagnose(s.run.frames[j]).fi??0;s.layer='image';s.diff=false
+  go('inspect');return
+ }
  if(key==='openEvent'){openEvent(j,extra);return}
  if(key==='seek'){seek(j);return}
  if(key==='start'||key==='next'){seek(key==='start'?0:s.i+1);return}

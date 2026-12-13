@@ -31,7 +31,7 @@ export function prepareSpots(s){
 export function spotCard(s){
  if(!wants(s))return ''
  const f=s.run.frames[s.i],data=s.spots,mi=s.mi,z=data?.landings?.[mi]
- if(!z)return `<section class="card"><h3>入射光斑</h3><p class="subtle">${data?.error?esc(data.error):f.mirrors.every(m=>m.normal_nm)?'正在追迹三场带权光束…':'缺少本帧六镜位移。'}</p></section>`
+ if(!z)return `<section class="card"><h3>入射光斑</h3><p class="subtle">${data?.error?esc(data.error):f.mirrors.every(m=>m.normal_nm)?'正在追迹三场带权光束…':s.fieldWait?(s.fieldError?'六镜位移暂时无法读取。':'正在读取六镜位移…'):'缺少本帧六镜位移。'}</p></section>`
  const power=Number.isFinite(f.actual?.power)?f.actual.power:NaN
  let count=0,fraction=0
  for(let k=0;k<z.count;k++)if(z.fieldIndex[k]===s.fi){count++;fraction+=z.incident_W_per_W[k]}

@@ -143,6 +143,7 @@ export function control(s){
  <div class="stack"><button class="outline" data-action="recheck">${icon('Orbit',16)}逐面光学重追</button>${!run.experimental?'<button class="outline" data-action="attribute">分镜回退对照</button>':''}</div></section>`
  swap($('right'),body)
  wafer($('controlWafer'),f.fields[fi].wafer,[0,run.limits.max||1])
+ if(s.fieldWait)return {kind:'pending',waiting:true}
  $('viewTools').hidden=view||s.lite;$('scienceView').hidden=!view
  if(view){
   swap($('scienceView'),'<div class="plot-wrap"><canvas id="fieldMap"></canvas></div><div id="sampleInfo">相对分支起点的归一化强度变化</div>')

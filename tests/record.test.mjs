@@ -130,3 +130,25 @@ test('Optional local bridge accepts same-origin GET and only reads snapshot endp
  assert.deepEqual(seen.map(([v,m])=>[v.split('/').at(-1),m]),[['state','GET'],['meta','GET']])
  assert.equal(sanitize(r).frames.length,1)
 })
+
+test('Historical forecasts compare to the exact subsequent archive frame, never the nearest sample or a live trial',()=>{
+ const {decisionWindow}=module.exports
+ const d=builtIn.decisions.find(x=>x.time===84),w=decisionWindow(builtIn,d)
+ close(w.now.score,.8939498503504297,1e-12)
+ assert.equal(w.horizon,99)
+ assert.equal(w.index,66)
+ assert.equal(w.later,builtIn.frames[66])
+ assert.equal(d.best,'thermal')
+ close(d.candidates.find(c=>c.id==='hold').score,.9292355979855671,1e-12)
+ close(d.candidates.find(c=>c.id===d.best).score,.923692051899021,1e-12)
+ close(w.later.score,.9230233374581331,1e-12)
+ assert.deepEqual(w.changes.map(x=>x.time),[91.5])
+ assert.equal(decisionWindow({...builtIn},d),null)
+ assert.equal(decisionWindow(builtIn,{...d}),null)
+ const tail=builtIn.decisions.filter(x=>x.time+x.horizon>180)
+ assert(tail.length>0)
+ for(const q of tail){
+   const last=decisionWindow(builtIn,q)
+   assert.equal(last.later,null);assert.equal(last.index,-1)
+ }
+})

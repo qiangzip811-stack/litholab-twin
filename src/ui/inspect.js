@@ -37,7 +37,7 @@ export function probeCard(s,spec){
  <div class="point-value">${reading(spec.values[idx],s.layer==='flux'?1:4)} <small>${spec.unit}</small></div>
  ${xyz?`<p class="xyz">局部坐标（mm）<br>${xyz.map(n=>fmt(n,3)).join('　')}</p>`:''}
  <div class="sep"></div>${mini('该点温升',fmt(m.dT_K?.[idx],4),'K')}${mini('该点法向位移',signed(m.normal_nm?.[idx],4),'nm')}
- <div class="probeBtns">${toggle('find:peak','最热处',idx===spec.e.peak)}${toggle('find:def','最大位移处',idx===spec.e.def)}</div>`:'<p class="subtle">当前帧未提供空间分布或正在读取。可以查看已有标量。</p>'}</div>`
+ <div class="probeBtns">${toggle('find:peak','最热处',idx===spec.e.peak)}${toggle('find:def','最大位移处',idx===spec.e.def)}</div>`:'<p class="subtle">'+(s.fieldWait?(s.fieldError?'物理场加载失败，可在图中重试。':'正在读取同一时刻的网格数据。'):'当前帧未提供空间分布。可以查看已有标量。')+'</p>'}</div>`
  return spotCard(s)+info+`<div class="card">${rowTitle('镜面与冷却','Fan',tool('mirrorInfo','Info','表面统计与参考'))}
  ${s.layer==='flux'&&spec?'<p class="subtle">'+(s.run.frames[s.i].fluxMode==='applied'?'当前积分步的移动足迹':'名义固定足迹')+' · 以原生曲面面积折算，不含红外加热。</p>':''}
  ${mini('镜面 EUV 吸收',fmt(m.absorbed_W,4),'W')}${mini('峰值温升',fmt(m.peak_dT_K,4),'K')}
@@ -64,7 +64,7 @@ export function rayCard(s,f,pack){
  ${mini('几何全长',fmt(pack.ray.path_mm,4),'mm')}
  ${mini('几何长度变化',signed(pack.delta.pathDelta_nm,5),'nm')}
  ${!pack.forward?mini('端点修正后光程差',signed(pack.delta.opdShift_nm,5),'nm'):mini('晶圆落点 · 全局 ΔX',signed(pack.delta.shifts_nm[7][0],5),'nm')}
- <p class="subtle gap-top">${pack.ref?'与本次起点比较。':'与未配平理想冷态比较。'}这条光线只代表一个瞳点，像心由全场成像计算。</p>${hitPanel(pack)}`:'<p class="subtle gap-top">正在读取光学数据，或此帧缺少重追所需的镜面信息。</p>'}</section>
+ <p class="subtle gap-top">${pack.ref?'与本次起点比较。':'与未配平理想冷态比较。'}这条光线只代表一个瞳点，像心由全场成像计算。</p>${hitPanel(pack)}`:'<p class="subtle gap-top">'+(s.fieldWait?(s.fieldError?'镜面数据暂时无法读取。':'正在读取镜面数据。'):'此帧缺少重追所需的镜面信息。')+'</p>'}</section>
  <section class="card">${rowTitle('分段几何路径','Waypoints','<small>变化量 · nm</small>')}
  ${pack?pack.delta.segments.map((a,j)=>`<button class="line-item" data-action="segment:${j}"><span>${cellNames[j]} → ${cellNames[j+1]}</span><b>${signed(a.delta_nm,5)}</b></button>`).join(''):''}
  <div class="seg gap-top">${toggle('cold','冷态参考',s.cold)}${toggle('showStop','显示光阑',s.showStop)}</div>
@@ -116,6 +116,7 @@ export function analysis(s){
  swap($('toolbar'),choices+btns)
  swap($('left'),leftPanel(s,f))
  swap($('right'),isField?imgCard(s,f):isRays?rayCard(s,f,pack):probeCard(s,spec))
+ if(s.fieldWait)return {kind:'pending',waiting:true}
  $('scienceView').hidden=!flatMode
  if(flatMode){plotStage(s,f,spec,reference);return isField&&run.native&&!s.lite&&f.mirrors[0]?.normal_nm?{kind:'imaging',mi,pin:false}:{kind:'flat'}}
  if(isRays){

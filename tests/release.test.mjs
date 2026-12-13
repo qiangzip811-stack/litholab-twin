@@ -40,7 +40,7 @@ test('Only one public instrument, physical clock and self-hosted entry under a s
  assert(preload.length>1)
  for(const match of preload)assert(exists(match[1]),match[1])
  const generations=obj('app/entries.json')
- assert(generations.length===1||generations.length===2)
+ assert(generations.length>=1&&generations.length<=3)
  assert(html.includes('src="./app/'+generations[0].main+'"'))
  for(const gen of generations)for(const file of gen.resources)assert(exists('app/'+file),file)
  const js=str('src/model/scene.js')

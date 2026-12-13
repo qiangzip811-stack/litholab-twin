@@ -59,7 +59,7 @@ export function staticModal(s,name,arg){
   </section>`);return true
  }
  if(name==='runInfo'){
-   modal('当前运行与数据来源',`<h3>${esc(run.name)}</h3>${mini('记录类型',esc(run.kind))}${mini('总时长',time(frames.at(-1).time_s-frames[0].time_s))}${mini('记录帧数',frames.length)}${mini('已选帧',f.seq)}${mini('当前时刻',time(f.time_s))}${mini('参考温度',fmt(run.meta?.baseTemperature_K,2),'K')}
+   modal('当前运行与数据来源',`<h3>${esc(run.name)}</h3>${run.runId?mini('运行标识',esc(run.runId)):''}${mini('记录类型',esc(run.kind))}${mini('总时长',time(frames.at(-1).time_s-frames[0].time_s))}${mini('记录帧数',frames.length)}${mini('已选帧',f.seq)}${mini('当前时刻',time(f.time_s))}${mini('参考温度',fmt(run.meta?.baseTemperature_K,2),'K')}
    ${hint(run.packaged?'内置压缩分段以 32 位浮点传输场图，数值判定保留原档精度。下载包保留完整输入时序与原始精度的可视化场。':run.branch?'从历史帧分支，后续为本地计算。':'文件在当前浏览器处理，未发送到服务器。')}
    ${btns(action('page:data','数据接入','Database'),action('modelBasis','查看计算依据','BookOpen'))}`);return true
  }
