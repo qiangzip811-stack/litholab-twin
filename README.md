@@ -49,7 +49,9 @@ npm run serve
 
 ## 分发
 
-[下载整机入口二维码](docs/litholab-twin-qr.png)。在页面点“公开链接”可复制指向 E04 时刻和视图的链接。链接不包括用户选择的文件或本地试算。
+[下载离线单文件包](https://github.com/qiangzip811-stack/litholab-twin/releases/latest/download/LithoLab-Twin-Offline.zip) · [下载整机入口二维码](docs/litholab-twin-qr.png)
+
+离线包解压后打开 `LithoLab-Twin.html`。在页面点“公开链接”可复制指向 E04 时刻和视图的链接。链接不包括用户选择的文件或本地试算。
 
 ## 来源和复用
 

@@ -20,12 +20,21 @@ if(!offline){
  const cn=`app/engine-${digest(worker)}.js`
  const res=await build({...config,entryPoints:['src/main.js'],metafile:true,format:'esm',splitting:true,outdir:'app',entryNames:'[name]-[hash]',chunkNames:'chunk-[hash]',define:{__ENGINE__:JSON.stringify('./'+cn),__OFFLINE__:'false'}})
  const entry=Object.entries(res.metafile.outputs).find(([,o])=>o.entryPoint==='src/main.js')[0]
+ // Retain one generation for clients with the previous cached HTML.
+ const roll=JSON.parse(await get('app/entries.json').catch(()=>'[]'))
  const files=new Set([path.basename(cn)])
  await writeFile(cn,worker)
  for(const o of res.outputFiles){await writeFile(o.path,o.contents);files.add(path.basename(o.path));console.log(path.relative(root,o.path),o.contents.length)}
- const html=title.replace('/* CSS */',()=>css).replace('<!-- APP -->',`<script type="module" src="./${entry}"></script>`)
+ const preload=['app/'+path.basename(entry),...res.metafile.outputs[entry].imports.filter(i=>i.kind==='import-statement'&&!i.external).map(i=>i.path)].map(p=>'<link rel="modulepreload" href="./'+p+'">').join('\n')
+ const html=title.replace('</head>',()=>preload+'\n</head>').replace('/* CSS */',()=>css).replace('<!-- APP -->',`<script type="module" src="./${entry}"></script>`)
  await writeFile('index.html',html)
- for(const f of await readdir('app'))if(/^(main|engine|chunk)-[\w-]+\.js$/.test(f)&&!files.has(f))await unlink('app/'+f)
+ const active={main:path.basename(entry),resources:[...files].sort()}
+ const prev=roll.find(g=>g.main!==active.main)
+ const present=new Set(await readdir('app'))
+ const history=prev&&prev.resources.every(f=>present.has(f))?[active,prev]:[active]
+ await writeFile('app/entries.json',JSON.stringify(history,null,2)+'\n')
+ const keep=new Set(history.flatMap(g=>g.resources))
+ for(const f of present)if(/^(main|engine|chunk)-[\w-]+\.js$/.test(f)&&!keep.has(f))await unlink('app/'+f)
 }else{
  const dest=process.argv[process.argv.indexOf('--offline')+1]||'local'
  await mkdir(dest,{recursive:true})
@@ -38,7 +47,7 @@ if(!offline){
   }
  }
  const script=`globalThis.__EUV_FILES=${JSON.stringify(packed)};globalThis.__EUV_WORKER=${JSON.stringify(worker)};\n${js}`
- let html=title.replace('/* CSS */',()=>css).replace('<!-- APP -->',()=>'<script>'+script.replace(/<\/script/gi,'<\\/script')+'</script>')
+ let html=title.replace('src="./assets/bare.webp"',()=>'src="data:image/webp;base64,'+packed['assets/bare.webp']+'"').replace('/* CSS */',()=>css).replace('<!-- APP -->',()=>'<script>'+script.replace(/<\/script/gi,'<\\/script')+'</script>')
  for(const [k,v] of Object.entries(packed)) if(k.endsWith('.svg'))html=html.replaceAll('./'+k,'data:image/'+(k.endsWith('.svg')?'svg+xml':k.split('.').pop())+';base64,'+v)
  await writeFile(path.join(dest,'LithoLab-Twin.html'),html)
  console.log('Offline research copy:',Buffer.byteLength(html),'bytes')

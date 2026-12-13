@@ -27,14 +27,14 @@ const s={page:'home',importStamp:0,localPins:true,chapter:'explore',chapterIndex
   mesh:true,ghost:true,gain:1e8,lite:false,playTime:0,playing:false,guiding:false,events:events(builtIn),
   ctrlView:'pose',horizon:15,feedback:false,draftRevision:0,loaded:false,trend:'score',
   act,stop,setRun,go,seek,refresh}
-let scene=null,lastTime=0,scenePromise=null,lastOpt=null,latestRender=0,prefetch=-1
+let scene=null,lastTime=0,scenePromise=null,loadId=0,lastOpt=null,latestRender=0,prefetch=-1
 const modalEl=$('modal')
 function setSpin(v){
  s.spin=!!v;scene?.spin(v);$('spin').setAttribute('aria-pressed',String(s.spin))
 }
 function loadFailure(msg){
  if(s.lite)return
- s.lite=true;setSpin(false)
+ s.lite=true;loadId++;setSpin(false)
  if(scene){scene.dispose();scene=null}
  $('load').hidden=true;scenePromise=null
  toast(msg||'已启用轻量视图，仍可回放时间轴和查看原生数据。',6500)
@@ -42,15 +42,21 @@ function loadFailure(msg){
 }
 function launch(){
  if(s.lite||scenePromise||scene)return
+ const ticket=++loadId
  $('load').hidden=false
+ swap($('load'),'<span></span>载入三维模型')
+ const wait=setTimeout(()=>{
+  if(ticket!==loadId||s.lite||scene||lastOpt?.kind==='pending'||lastOpt?.kind==='flat')return
+  swap($('load'),'<span></span>三维模型仍在载入 <button data-action="lite" class="text-link">先用轻量视图</button>')
+ },5800)
  scenePromise=import('./model/scene.js').then(module=>{
-  if(s.lite)return
+  if(ticket!==loadId||s.lite)return
   scene=module.createScene({act,onLoss:loadFailure,onLesson:updateLessonTime,onLight:done=>{$('stage').dataset.path=done?'held':'playing'}})
   if(lastOpt&&lastOpt.kind!=='flat'&&lastOpt.kind!=='pending')scene.show(lastOpt)
   $('load').hidden=true
   if(s.page==='data')scene.suspend(true)
   else refresh()
- }).catch(e=>{console.warn('WebGL fallback',e.message);loadFailure()})
+ }).catch(e=>{if(ticket===loadId){console.warn('WebGL fallback',e.message);loadFailure()}}).finally(()=>clearTimeout(wait))
 }
 function updateLessonTime(f,playing){
  if(s.page==='local'){localProgress(s,f,playing);return}
@@ -64,6 +70,7 @@ function updateLessonTime(f,playing){
 function updateScene(view){
  const opt=instrumentView(s,view)
  lastOpt=opt
+ $('firstModel').hidden=!!(s.lite||scene||s.page!=='home'||opt.part||opt.explode||opt.shell)
  $('stage').dataset.type=opt.kind
  $('stage').dataset.macro=opt.lesson?.micro?.[0]||''
  if(!opt.lesson?.micro||s.lite)$('lensArea').hidden=true
@@ -97,6 +104,7 @@ function refresh(){
  }
  if(s.lite&&s.page==='local'){s.page='data';refresh();return}
  if(s.page==='data'){
+   $('firstModel').hidden=true
    scene?.suspend(true)
    renderImports(s);return
  }
@@ -468,7 +476,6 @@ function eventsOn(){
  window.addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>{if(s.page!=='data'){refresh();scene?.resize()}},130)})
 }
 function boot(){
- window.twinStarted=true
  insertIcons();eventsOn();initImports(s)
  const q=new URLSearchParams(location.search)
  if(q.get('lite')==='1')s.lite=true
@@ -485,6 +492,6 @@ function boot(){
   if(q.has('field'))s.fi=closest(builtIn.frames[0].fields,+q.get('field'),f=>f.field_mm)
   if(/^M[1-6]$/.test(q.get('mirror')||''))s.mi=+q.get('mirror')[1]-1
  }
- refresh();requestAnimationFrame(stepTime)
+ refresh();window.twinStarted=true;requestAnimationFrame(stepTime)
 }
 boot()

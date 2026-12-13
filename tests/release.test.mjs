@@ -34,6 +34,15 @@ test('Only one public instrument, physical clock and self-hosted entry under a s
   }
   assert.doesNotMatch(html,/\bhref=["']\.\/tour\/|<iframe|<script[^>]*src=["'](?:\/|https?:)/i)
  }
+ const html=str('index.html')
+ assert(html.includes('id="firstModel" src="./assets/bare.webp"'))
+ const preload=[...html.matchAll(/<link rel="modulepreload" href="\.\/(app\/[^"]+)"/g)]
+ assert(preload.length>1)
+ for(const match of preload)assert(exists(match[1]),match[1])
+ const generations=obj('app/entries.json')
+ assert(generations.length===1||generations.length===2)
+ assert(html.includes('src="./app/'+generations[0].main+'"'))
+ for(const gen of generations)for(const file of gen.resources)assert(exists('app/'+file),file)
  const js=str('src/model/scene.js')
  assert.equal(js.split('buildMachine(').length,2)
  assert(!js.includes('scientific.visible'))

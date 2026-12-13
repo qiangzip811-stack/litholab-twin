@@ -58,7 +58,7 @@
  box-shadow:0 0 14px 5px #f8fbffbd
 }
 #stageTitle{isolation:isolate}
-#stage #markers button{line-height:1.26}
+#stage #markers button{line-height:1.26;transition:background .14s,color .14s,border-color .14s}
 #stage[data-type=imaging] #visual:after{padding:4px 8px;background:#ffffffec;color:#34547d;border-radius:6px;bottom:18%}
 #stage[data-type=imaging] #visual{overflow:hidden}
 #lensArea{position:absolute;top:var(--pad);right:calc(var(--pad) + 54px);width:clamp(113px,13%,165px);display:flex;
@@ -318,11 +318,34 @@ body[data-page=learn] :is(#left,#right){scrollbar-width:thin}
 .shareText input{min-width:0;width:100%;padding:10px 12px;background:#f5f8ff;border:1px solid #d9e5f4;color:#173d71;border-radius:9px}
 .spotCard .field-bar{margin-bottom:8px}
 .spotCard p{margin:9px 0 12px}
-@media(max-width:885px) and (min-width:736px), (max-width:362px), (max-height:510px) and (max-width:748px){
+@media(max-width:885px) and (min-width:736px){
+ .headTools{gap:1px}
+ .headTools .tool{width:29px}
+}
+@media(max-width:362px){
+ .headTools .tool{width:27px}
+ .headTools #import{padding-inline:6px}
+ .headTools .tool svg{width:17px;height:17px}
+}
+@media(max-height:510px) and (max-width:749px){
  #share{display:none}
 }
 @media(max-width:500px){
  .sharePanel{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
  .sharePanel img{width:146px}
  .shareText input{font-size:16px}
+}
+
+#firstModel{position:absolute;inset:80px 3% auto;width:94%;height:calc(100% - 170px);object-fit:contain;pointer-events:none}
+#firstModel:not([hidden])~#load{top:auto;bottom:calc(var(--pad) + 55px);transform:translateX(-50%)}
+#load button{pointer-events:auto}
+#liteScene>.switchGL{z-index:3;border:1px solid #d6e3f6;border-radius:8px;padding:6px 8px;background:#fff;color:#1554c5}
+#stage[data-type=machine] .litePins{z-index:2}
+@media(max-width:560px){
+ #firstModel{top:54px;height:calc(100% - 119px)}
+ #firstModel:not([hidden])~#load{font-size:11px;bottom:62px}
+ #liteScene>.switchGL{top:9px;right:9px;padding:4px 6px;font-size:10.5px}
+}
+@media(max-height:510px) and (min-width:561px){
+ #firstModel{top:24px;height:calc(100% - 48px)}
 }

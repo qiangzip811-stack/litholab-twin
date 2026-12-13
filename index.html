@@ -1024,7 +1024,7 @@ a.text-link{display:inline-flex;align-items:center}
  box-shadow:0 0 14px 5px #f8fbffbd
 }
 #stageTitle{isolation:isolate}
-#stage #markers button{line-height:1.26}
+#stage #markers button{line-height:1.26;transition:background .14s,color .14s,border-color .14s}
 #stage[data-type=imaging] #visual:after{padding:4px 8px;background:#ffffffec;color:#34547d;border-radius:6px;bottom:18%}
 #stage[data-type=imaging] #visual{overflow:hidden}
 #lensArea{position:absolute;top:var(--pad);right:calc(var(--pad) + 54px);width:clamp(113px,13%,165px);display:flex;
@@ -1284,7 +1284,16 @@ body[data-page=learn] :is(#left,#right){scrollbar-width:thin}
 .shareText input{min-width:0;width:100%;padding:10px 12px;background:#f5f8ff;border:1px solid #d9e5f4;color:#173d71;border-radius:9px}
 .spotCard .field-bar{margin-bottom:8px}
 .spotCard p{margin:9px 0 12px}
-@media(max-width:885px) and (min-width:736px), (max-width:362px), (max-height:510px) and (max-width:748px){
+@media(max-width:885px) and (min-width:736px){
+ .headTools{gap:1px}
+ .headTools .tool{width:29px}
+}
+@media(max-width:362px){
+ .headTools .tool{width:27px}
+ .headTools #import{padding-inline:6px}
+ .headTools .tool svg{width:17px;height:17px}
+}
+@media(max-height:510px) and (max-width:749px){
  #share{display:none}
 }
 @media(max-width:500px){
@@ -1292,7 +1301,26 @@ body[data-page=learn] :is(#left,#right){scrollbar-width:thin}
  .sharePanel img{width:146px}
  .shareText input{font-size:16px}
 }
+
+#firstModel{position:absolute;inset:80px 3% auto;width:94%;height:calc(100% - 170px);object-fit:contain;pointer-events:none}
+#firstModel:not([hidden])~#load{top:auto;bottom:calc(var(--pad) + 55px);transform:translateX(-50%)}
+#load button{pointer-events:auto}
+#liteScene>.switchGL{z-index:3;border:1px solid #d6e3f6;border-radius:8px;padding:6px 8px;background:#fff;color:#1554c5}
+#stage[data-type=machine] .litePins{z-index:2}
+@media(max-width:560px){
+ #firstModel{top:54px;height:calc(100% - 119px)}
+ #firstModel:not([hidden])~#load{font-size:11px;bottom:62px}
+ #liteScene>.switchGL{top:9px;right:9px;padding:4px 6px;font-size:10.5px}
+}
+@media(max-height:510px) and (min-width:561px){
+ #firstModel{top:24px;height:calc(100% - 48px)}
+}
 </style>
+<link rel="modulepreload" href="./app/main-QDSPL7F4.js">
+<link rel="modulepreload" href="./app/chunk-YKWIZCSI.js">
+<link rel="modulepreload" href="./app/chunk-T6QSSYOX.js">
+<link rel="modulepreload" href="./app/chunk-V4K7EUVN.js">
+<link rel="modulepreload" href="./app/chunk-BOOT7CG4.js">
 </head>
 <body>
 <header class="mast">
@@ -1315,6 +1343,7 @@ body[data-page=learn] :is(#left,#right){scrollbar-width:thin}
  <div id="workbench">
   <section id="stage" class="stage" aria-label="三维观察区">
    <div id="floor" aria-hidden="true"></div>
+   <img id="firstModel" src="./assets/bare.webp" width="1400" height="920" fetchpriority="high" alt="光刻机整机剖视，三维模型正在载入">
    <div id="visual" aria-label="拖动旋转模型，双指缩放"></div>
    <div id="liteScene" hidden></div>
    <div id="labels"><svg aria-hidden="true" id="leaders"></svg><div id="markers"></div></div>
@@ -1379,6 +1408,6 @@ body[data-page=learn] :is(#left,#right){scrollbar-width:thin}
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="modal-head"><h2 id="dialogTitle"></h2><button class="tool" aria-label="关闭" data-action="close"><i data-icon="X" data-size="20"></i></button></div><div id="dialogBody"></div></dialog>
 <noscript>请在浏览器中启用 JavaScript。<a href="./data/e04/comparison.csv" download>下载六镜对照数据</a></noscript>
 <script>setTimeout(function(){if(!window.twinStarted){var el=document.getElementById('load');if(el){el.innerHTML='页面资源还未载入。<button onclick="location.reload()">重新载入</button> <a href="./?lite=1">轻量模式</a>';el.style.pointerEvents='auto'}}},18000)</script>
-<script type="module" src="./app/main-6GTCR3HW.js"></script>
+<script type="module" src="./app/main-QDSPL7F4.js"></script>
 </body>
 </html>

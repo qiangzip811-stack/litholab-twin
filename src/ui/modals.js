@@ -39,7 +39,7 @@ export function staticModal(s,name,arg){
    ${call('在浏览器里做对照','「主动调控」从选中时刻复制热历史，调整目标后与保持原目标的分支对照。演示值、历史仿真、实测导入与模型预测各自标注。本网站不连实机。')}
    <div class="modal-foot">${action('share','分享','Link')}${action('modelBasis','计算与来源','BookOpen')}${action('guide','自动演示','MonitorPlay','primary')}</div>
    <p class="smallnote">键盘 · 空格播放 / 暂停　← → 逐帧　Esc 退出弹窗　R 复位视角</p>
-   <p class="smallnote"><a href="https://github.com/qiangzip811-stack/litholab-twin" target="_blank" rel="noopener">开源仓库</a>　<button class="text-link" data-action="lite">${s.lite?'重试三维加速':'使用轻量视图'}</button></p>`);return true
+   <p class="smallnote"><a href="https://github.com/qiangzip811-stack/litholab-twin" target="_blank" rel="noopener">开源仓库</a>　<a href="https://github.com/qiangzip811-stack/litholab-twin/releases/latest/download/LithoLab-Twin-Offline.zip" target="_blank" rel="noopener">离线版 ZIP</a>　<button class="text-link" data-action="lite">${s.lite?'重试三维加速':'使用轻量视图'}</button></p>`);return true
  }
  if(name==='modelBasis'){
   modal('物理链与适用范围',`<section class="method">

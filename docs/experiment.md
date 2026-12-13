@@ -6,7 +6,7 @@
 
 1. 在[整机](https://qiangzip811-stack.github.io/litholab-twin/)点“监测”。顶部“数据流”会把入射功率、镜面吸收、温升、位移、波前和像面指标排在同一时刻。各行可进入相应位置。
 2. 点 [M1 温升](https://qiangzip811-stack.github.io/litholab-twin/?view=inspect&at=117&mirror=M1&layer=temp)。同一片镜可以看网格、测点、支承背面和热收支。热峰与 |uₙ| 最大点分别搜索，二者可以落在不同位置。
-3. 切到 [M1 位移](https://qiangzip811-stack.github.io/litholab-twin/?view=inspect&at=117&mirror=M1&layer=shape)。“起点差值”按当前工况的第一帧做差。第一帧已经有热载荷。打开“光斑”后几何回到实际幅值，线条取同场主光线和 8 个瞳点样本。
+3. 切到 [M1 位移](https://qiangzip811-stack.github.io/litholab-twin/?view=inspect&at=117&mirror=M1&layer=shape)。“起点差值”按当前工况的第一帧做差。第一帧已经有热载荷。打开“光斑”后几何回到实际幅值，紫点是所选视场的真实入射采样，浅色点来自另两个视场。点径随入射权重改变并为观察放大。M1 到 M5 各有 1,392 个落点，经过光阑后有 1,192 个到达 M6。紫线另取主光线和 8 个瞳点样本表示方向。
 4. 打开[投影光路](https://qiangzip811-stack.github.io/litholab-twin/?view=inspect&at=117&layer=rays)。晶圆反追固定像方点，适合核对同一像方采样的光程。物面正追固定物方发射，适合看晶圆落点变化。选择七段中任意一段，查看长度、夹角与端点三分量。
 5. 在[晶圆空中像](https://qiangzip811-stack.github.io/litholab-twin/?view=inspect&at=117&layer=image&field=13)点“定位主导指标”。117 s 时 +13 mm 视场的 X 方向像心偏移是 −1.201736 nm，绝对值超过 1.20 nm。单条射线落点与整幅图像质心是两种观测量。
 6. 在“主动调控”比较四种策略。选择候选后还需要运行推演。原有记录保持不变，浏览器创建一条新分支。可以调整 M1 入口温偏、冷却流量、四区红外以及 M2 局部转角，再比较同一初态和同一预测时长下的结果。
